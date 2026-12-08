@@ -43,6 +43,17 @@ Arquivos: `src/pdf.py` monta as páginas, `src/pdf.css` é o visual, `src/pdf.js
 no navegador, `src/render.js` imprime os PDFs e `src/qr.js` desenha os QR codes.
 Guias de uso por tipo de máquina: `src/guias.py`. Marcas, cores e capítulos: `src/familias.py`.
 
+## Vídeo "Como usar os catálogos"
+
+    video/gerar.sh   # gera video/Como-usar-os-catalogos-Serrana-Ferramentas.mp4
+
+Vídeo vertical (1080x1920, cerca de 4 minutos) para mandar aos clientes: um celular mostra o
+catálogo STIHL de verdade (páginas tiradas do PDF) e ensina a abrir o arquivo, passar as páginas,
+aumentar, usar o sumário e os links, pedir pelo WhatsApp, os QR codes, o modo de uso e o índice.
+Narração com voz Piper pt_BR "faber" (licença CC0), legendas grandes e trilha calma feita no próprio
+script. O texto falado e as legendas ficam em `video/roteiro.json`; as cenas, em `video/web/index.html`.
+Rode depois de gerar os PDFs. A voz (pasta `video/vozes`) fica fora do git: veja o começo de `gerar.sh`.
+
 ## Dados dos produtos
 
     python3 src/coletar.py   # lê de novo os produtos do site no ar (dados/produtos.json)
