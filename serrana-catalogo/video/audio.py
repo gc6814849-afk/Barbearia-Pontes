@@ -17,8 +17,12 @@ for s in tl:
 # gentle compression on voice
 pk = np.max(np.abs(voz)); voz = voz / pk * 0.5
 # smooth ducking envelope
-k = int(0.35 * SR); ker = np.hanning(2*k); ker /= ker.sum()
-duck = np.convolve(fala, ker, mode="same")
+def suave(x, n):  # media movel (duas passadas) via soma acumulada
+    for _ in range(2):
+        c = np.cumsum(np.concatenate([np.zeros(n), x, np.zeros(n)]))
+        x = (c[2*n:] - c[:-2*n])[:len(x)] / (2*n)
+    return x
+duck = suave(fala, int(0.2 * SR))
 
 # ---- ambient pad ----
 t = np.arange(N) / SR
@@ -57,7 +61,7 @@ mus = 0.55 * pad + 0.45 * wet
 mus = np.convolve(mus, np.ones(6) / 6, mode="same")
 mus /= np.max(np.abs(mus))
 fade = np.clip(t / 2.5, 0, 1) * np.clip((DUR - t) / 5.0, 0, 1)
-mus *= fade * (0.16 - 0.085 * duck)
+mus *= fade * (0.085 - 0.05 * duck)
 
 # ---- UI sounds ----
 fx = np.zeros(N)
