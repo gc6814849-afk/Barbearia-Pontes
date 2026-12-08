@@ -3,6 +3,8 @@
 Catálogos em PDF (A4) de todos os produtos do site, independentes do site (nada é publicado nele).
 Telefone e WhatsApp em todos: (37) 99102-3117. Saem sem preço: no lugar do valor vai
 "Consulte o preço" (para sair com os preços do site, use `--com-preco`).
+Letras grandes e fotos grandes, pensando em quem lê com mais dificuldade: texto de 10 a 12 pontos,
+foto principal de cerca de 12 cm e acessórios em cartões de 2 por linha.
 
 ## O que é gerado
 

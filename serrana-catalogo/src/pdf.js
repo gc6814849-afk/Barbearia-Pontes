@@ -2,7 +2,8 @@
    #src guarda páginas prontas (.pg) e fluxos (.flow). Cada fluxo vira quantas páginas A4 precisar:
    - bloco com .brk começa página nova; .kw fica junto do bloco seguinte;
    - bloco com data-items é dividido entre páginas (linhas de tabela, cartões, itens de lista);
-   - fluxo com data-junto continua na página anterior, se houver espaço.
+   - fluxo com data-junto continua na página anterior, se houver espaço;
+   - bloco com .opc só entra se couber na página atual (senão fica de fora).
    No fim numera as páginas, preenche [data-ref] e marca window.__ok. */
 (async function () {
   var D = document;
@@ -53,6 +54,18 @@
     return c;
   }
 
+  // Falta pouco para caber: aperta só os espaços dos blocos deste produto que estão na página (.ap); a letra não diminui.
+  function apertar(b) {
+    var k = b.getAttribute("data-p");
+    if (!k) return false;
+    var alvo = [].slice.call(body.children).filter(function (x) { return x.getAttribute("data-p") === k && !x.classList.contains("ap"); });
+    if (!alvo.length) return false;
+    alvo.forEach(function (x) { x.classList.add("ap"); });
+    if (!cheio()) return true;
+    alvo.forEach(function (x) { x.classList.remove("ap"); });
+    return false;
+  }
+
   function por(b, fl) {
     if (b.classList.contains("brk") && body.children.length) {
       var leva0 = [];
@@ -61,11 +74,17 @@
       leva0.forEach(function (x) { body.appendChild(x); });
     }
     body.appendChild(b);
-    if (!cheio()) return;
+    if (!cheio() || apertar(b)) return;
+    if (b.classList.contains("opc")) { b.remove(); return; }   // nota opcional: só entra se couber na página atual
     var resto = dividir(b);
     if (resto) { nova(fl); por(resto, fl); return; }
     var antes = [].slice.call(body.children).filter(function (x) { return x !== b && !x.classList.contains("kw"); }).length;
-    if (!antes) {  // sozinho na página (só com títulos) e ainda não cabe: fica, e avisa
+    if (!antes) {  // sozinho na página (só com títulos) e ainda não cabe: aperta e diminui a foto; se nem assim couber, fica e avisa
+      if (b.classList.contains("p-top")) {
+        b.classList.add("ap");
+        if (cheio()) b.classList.add("ap2");
+        if (!cheio()) return;
+      }
       window.__avisos.push("Bloco maior que a página: " + (b.id || b.className) + " em " + (fl.getAttribute("data-hd") || ""));
       return;
     }

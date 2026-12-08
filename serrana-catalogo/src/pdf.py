@@ -306,8 +306,8 @@ def produto_p(p, i, tot, cp, ctx):
     ind = f'<div class="p-ind"><b>Indicado para</b>{e(p["indicado"])}</div>' if p.get("indicado") else ""
     blocos = [f'<div class="p-top brk" id="{e(a)}"><div class="p-lab"><span>{e(cp["titulo"])}</span><span class="nn">{i:02d} / {tot:02d}</span></div>'
               f'<h2 class="p-nome">{marca_lbl(p, ctx)}{e(p["nome"])}</h2><p class="p-tag">{e(p["tagline"])}</p>'
-              f'<div class="p-grid"><div><div class="ph p-main"><img src="{foto(main, "g")}" alt="{e(p["nome_completo"])}"></div>{th}</div>'
-              f'<div>{tiles(p)}{ind}<div class="prc">{preco_html(p)}{cod_html(p)}{versoes_html(p)}</div>{qr_bloco(p)}</div></div></div>']
+              f'<div class="p-fotos{"" if ths else " so"}"><div class="ph p-main"><img src="{foto(main, "g")}" alt="{e(p["nome_completo"])}"></div>{th}</div>'
+              f'{tiles(p)}<div class="p-info"><div>{ind}<div class="prc">{preco_html(p)}{cod_html(p)}{versoes_html(p)}</div></div>{qr_bloco(p)}</div></div>']
     # Destaques
     dest = []
     sobre = p.get("sobre") or ""
@@ -344,7 +344,7 @@ def produto_p(p, i, tot, cp, ctx):
         blocos.append('<div class="box warn" data-items="li"><h3>Segurança</h3><ul data-box>' + "".join(f"<li>{e(x)}</li>" for x in p["seguranca"]) + "</ul></div>")
     gid = ctx["guia_de"].get(cp["guia"])
     if gid:
-        blocos.append(f'<p class="refl">Passo a passo, segurança e cuidados de {e(cp["titulo"].lower())}: '
+        blocos.append(f'<p class="refl opc">Passo a passo, segurança e cuidados de {e(cp["titulo"].lower())}: '
                       f'<a href="#uso-{gid}">página <span data-ref="uso-{gid}"></span></a>. Leia também o manual que vem na caixa.</p>')
     # marca os blocos do produto: o paginador tenta apertar o produto numa página só quando sobra pouco
     return [re.sub(r"^<(\w+)", lambda m: f'<{m.group(1)} data-p="{e(a)}"', b, count=1) for b in blocos]
@@ -368,7 +368,7 @@ def produto_h(p, i, tot, cp, ctx):
 
 def cartao(p, ctx):
     main, _, _ = fotos_de(p)
-    ks = chaves(p, 3)
+    ks = chaves(p, 2)
     li = "".join(f"<li><span>{e(a)}:</span> {e(b)}</li>" for a, b in ks)
     if not PRECO:
         pv = '<div class="pv ask">Consulte o preço</div>'
