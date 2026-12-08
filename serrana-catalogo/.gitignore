@@ -1,0 +1,5 @@
+dados/html/
+*.zip
+__pycache__/
+cache/
+pdf/

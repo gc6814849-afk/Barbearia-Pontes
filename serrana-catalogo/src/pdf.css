@@ -1,0 +1,341 @@
+/* Catálogos Serrana Ferramentas em PDF (A4). Cores chapadas, sem efeitos: importa bem no Canva. */
+@page { size: 210mm 297mm; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { font: 11.5pt/1.42 Inter, sans-serif; color: var(--ink); background: #fff }
+:root { --ink: #17191c; --mut: #5f6670; --line: #dfe2e6; --soft: #f2f3f5; --dark: #1b1d21; --ok: #16793c; --warn: #b42318; --wa: #128c4b }
+h1, h2, h3, h4, .disp { font-family: "Inter Display", Inter, sans-serif; font-weight: 700; letter-spacing: -.01em; line-height: 1.12 }
+a { color: inherit; text-decoration: none }
+img { display: block }
+ul, ol { list-style: none }
+#src { display: none }
+
+/* ---------- página ---------- */
+.pg { width: 210mm; height: 297mm; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #fff; break-after: page }
+.pg:last-child { break-after: auto }
+.hd { flex: none; height: 15mm; margin: 0 14mm; display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; padding-bottom: 2.2mm; border-bottom: .3mm solid var(--line); font-size: 9.5pt; color: var(--mut) }
+.hd .t { font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--md) }
+.hd .s { display: flex; align-items: center; gap: 2.5mm }
+.hd .s img { height: 4.6mm; width: auto }
+.bd { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 6mm 14mm 0; display: flow-root }
+.ft { flex: none; height: 13mm; margin: 0 14mm; display: flex; align-items: center; justify-content: space-between; gap: 6mm; border-top: .3mm solid var(--line); font-size: 9.5pt; color: var(--mut) }
+.ft b { color: var(--ink) }
+.ft .wa b { color: var(--wa) }
+.ft .r { display: flex; align-items: center; gap: 3mm }
+.ft .n { font-weight: 800; color: var(--ink); font-size: 11.5pt; min-width: 7mm; text-align: right }
+.tab { position: absolute; right: 0; width: 7mm; background: var(--mc); color: var(--mt); font-size: 9.5pt; font-weight: 800; display: flex; align-items: center; justify-content: center; border-radius: 1.4mm 0 0 1.4mm }
+.pg.esc .hd, .pg.esc .ft { border-color: rgba(255, 255, 255, .25) }
+
+/* ---------- comuns ---------- */
+.eb { display: block; font-size: 10pt; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--md) }
+.mut { color: var(--mut) }
+.sm { font-size: 10pt }
+.q svg { width: 100%; height: 100%; display: block }
+.ph { display: flex; align-items: center; justify-content: center; background: #fff; border: .3mm solid var(--line); border-radius: 2.5mm; overflow: hidden }
+.ph img { width: 100%; height: 100%; object-fit: contain }
+.sh { font-size: 16pt; margin: 5mm 0 2.4mm; display: flex; align-items: center; gap: 2.4mm }
+.sh::before { content: ""; flex: none; width: 2.8mm; height: 2.8mm; background: var(--mc); border-radius: .6mm }
+.sh small { font: 600 10pt Inter; color: var(--mut); letter-spacing: 0; margin-left: 1mm }
+.cont > .sh, .cont > h3 { display: none }
+.refl { margin-top: 4mm; font-size: 10pt; color: var(--mut) }
+.refl a { color: var(--md); font-weight: 700 }
+.blk { margin-bottom: 3mm }
+
+/* ---------- produto (página inteira) ---------- */
+.p-top { margin-bottom: 1mm }
+.p-lab { display: flex; justify-content: space-between; font-size: 10pt; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--md) }
+.p-lab .nn { color: var(--mut); letter-spacing: .04em }
+.p-nome { font-size: 31.5pt; margin-top: 1.2mm; letter-spacing: -.02em }
+.p-nome .mc { color: var(--md); font-size: 18pt; display: block; letter-spacing: 0; margin-bottom: .5mm }
+.p-tag { font-size: 13.5pt; color: var(--mut); margin: 1.4mm 0 4.5mm }
+.p-fotos { --fh: 118mm; height: var(--fh); display: grid; grid-template-columns: 1fr 40mm; gap: 3mm }
+.p-fotos.so { grid-template-columns: 1fr }
+.p-main { height: 100%; padding: 4mm }
+.p-ths { height: 100%; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 3mm; min-height: 0 }
+.p-ths .ph { height: 100%; min-height: 0; padding: 1.5mm; border-radius: 2mm }
+.p-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(38mm, 1fr)); gap: 2.6mm; margin-top: 4mm }
+.k { background: var(--soft); border-radius: 2mm; padding: 2.6mm 3.2mm; min-height: 19mm }
+.p-info { display: grid; grid-template-columns: 1fr 96mm; gap: 6mm; margin-top: 4mm; align-items: start }
+.p-info .p-ind { margin-top: 0 }
+.p-info .p-ind + .prc { margin-top: 3mm }
+.p-info .prc:first-child { margin-top: 0 }
+.k small { display: block; font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); font-weight: 700; line-height: 1.2 }
+.k b { display: block; font: 700 18pt/1.1 "Inter Display", Inter; margin-top: 1mm; letter-spacing: -.01em }
+.k b i { font-style: normal; font: 600 10.5pt Inter; color: var(--mut); margin-left: .8mm; letter-spacing: 0 }
+.k.t b { font: 700 11.5pt/1.25 Inter }
+.p-ind { margin-top: 3mm; border-left: 1mm solid var(--mc); padding: .6mm 0 .6mm 3mm; font-size: 11pt }
+.p-ind b { display: block; font-size: 9pt; text-transform: uppercase; letter-spacing: .06em; color: var(--mut) }
+.prc { margin-top: 3mm; background: var(--dark); color: #fff; border-radius: 3mm; padding: 3.4mm 4mm }
+.prc .de { font-size: 9.5pt; opacity: .75; font-weight: 600 }
+.prc .av { font: 800 22pt/1.05 "Inter Display", Inter; letter-spacing: -.01em }
+.prc .av small { font: 600 10.5pt Inter; opacity: .8; margin-left: 1mm }
+.prc .px { font-size: 11pt; margin-top: .8mm; opacity: .92 }
+.prc .ask { font: 700 14.5pt/1.2 "Inter Display", Inter }
+.prc .cod { font-size: 10pt; margin-top: 1.8mm; opacity: .78 }
+.prc .cod b { opacity: 1 }
+.vers { margin-top: 2mm; border-top: .3mm solid rgba(255, 255, 255, .22); padding-top: 1.6mm; font-size: 9.5pt; line-height: 1.35 }
+.vers li { display: flex; justify-content: space-between; gap: 2mm; padding: .5mm 0 }
+.vers li span:last-child { font-weight: 700; white-space: nowrap }
+.p-qr { display: flex; gap: 3.5mm; align-items: center }
+.p-qr .q { width: 26mm; height: 26mm; flex: none }
+.p-qr .q.v { width: 19mm; height: 19mm }
+.p-qr p { flex: 1; font-size: 10pt; line-height: 1.35; color: var(--mut) }
+.p-qr p b { display: block; color: var(--ink); font-size: 10.5pt }
+.btn-wa { display: inline-block; margin-top: 1.6mm; background: var(--wa); color: #fff; font-weight: 800; font-size: 10pt; padding: 1.6mm 3mm; border-radius: 5mm; white-space: nowrap }
+.p-sobre { display: grid; grid-template-columns: 1fr; gap: 5mm; align-items: start }
+.p-sobre.f { grid-template-columns: 66mm 1fr }
+.p-sobre .vida { width: 66mm; height: auto; border-radius: 2.5mm }
+.p-sobre h4 { font-size: 13pt; margin-bottom: 1.4mm }
+.p-sobre p { font-size: 11pt; line-height: 1.5 }
+.eqs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 5mm; margin-top: 3.5mm }
+.eq { border-top: .3mm solid var(--line); padding-top: 1.8mm }
+.eq b { display: block; font-size: 11pt }
+.eq p { font-size: 10pt; color: #3d434b; line-height: 1.42; margin-top: .4mm }
+.eq em { font-style: normal; font-weight: 700; color: var(--ink) }
+.oks { columns: 2; column-gap: 6mm; margin-top: 3mm }
+.oks li { break-inside: avoid; position: relative; padding: 0 0 1.4mm 4.4mm; font-size: 10.5pt }
+.oks li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 2.6mm; height: 1.4mm; border-left: .6mm solid var(--ok); border-bottom: .6mm solid var(--ok); transform: rotate(-45deg) }
+.dica { margin-top: 3.5mm; background: var(--soft); border-radius: 2.5mm; padding: 3mm 3.5mm; font-size: 11pt }
+.dica b { color: var(--md) }
+.kv { columns: 2; column-gap: 6mm }
+.kv .r { break-inside: avoid; display: flex; justify-content: space-between; gap: 3mm; padding: .95mm 0; border-bottom: .3mm solid var(--line); font-size: 10.5pt }
+.kv .r span { color: var(--mut) }
+.kv .r b { text-align: right; font-weight: 700 }
+.kv.um { columns: 1 }
+table.dual { width: 100%; border-collapse: collapse; font-size: 10pt }
+.dual th, .dual td { text-align: left; padding: .95mm 2mm; border-bottom: .3mm solid var(--line) }
+.dual thead th { background: var(--dark); color: #fff; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .04em }
+.dual tbody th { font-weight: 500; color: var(--mut); width: 46% }
+.dual td { font-weight: 700 }
+.dual td.ig { color: var(--ink) }
+.dual td.ig small { font-weight: 500; color: var(--mut) }
+.caixa { columns: 2; column-gap: 6mm }
+.caixa li { break-inside: avoid; position: relative; padding: 0 0 1.2mm 4mm; font-size: 10.5pt }
+.caixa li::before { content: ""; position: absolute; left: .4mm; top: 1.9mm; width: 2mm; height: 2mm; background: var(--mc); border-radius: 50% }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; counter-reset: s }
+.steps li { display: grid; grid-template-columns: 8mm 1fr; gap: 2.6mm; font-size: 10.5pt; line-height: 1.42 }
+.steps li .n { width: 8mm; height: 8mm; border-radius: 50%; background: var(--mc); color: var(--mt); font-weight: 800; font-size: 11pt; display: flex; align-items: center; justify-content: center }
+.steps li b { display: block; font-size: 11pt }
+.box { border-radius: 2.5mm; padding: 3mm 3.8mm; margin-top: 3.4mm; background: var(--soft) }
+.box h3 { font-size: 12.5pt; margin-bottom: 1.8mm }
+.box ul { columns: 2; column-gap: 6mm }
+.box li { break-inside: avoid; position: relative; padding: 0 0 1.3mm 6mm; font-size: 10.5pt }
+.box.ok li::before { content: ""; position: absolute; left: 0; top: 1.8mm; width: 2.6mm; height: 1.4mm; border-left: .6mm solid var(--ok); border-bottom: .6mm solid var(--ok); transform: rotate(-45deg) }
+.box.warn { background: #fdf1ef }
+.box.warn h3 { color: var(--warn) }
+.box.warn li::before { content: "!"; position: absolute; left: 0; top: .5mm; width: 4mm; height: 4mm; border-radius: 50%; background: var(--warn); color: #fff; font-size: 8pt; font-weight: 800; display: flex; align-items: center; justify-content: center }
+
+/* ---------- produto (meia página) ---------- */
+.h { display: grid; grid-template-columns: 80mm 1fr; gap: 6mm; padding: 5mm 0; border-bottom: .3mm solid var(--line) }
+.h:first-child { padding-top: 0 }
+.h .ph { height: 80mm; padding: 3mm }
+.h .lab { display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--md) }
+.h .lab .nn { color: var(--mut) }
+.h .nm { font-size: 19pt; margin-top: 1mm }
+.h .nm .mc { display: block; font-size: 11.5pt; color: var(--md); margin-bottom: .4mm }
+.h .tg { font-size: 11pt; color: var(--mut); margin-top: .8mm }
+.chips { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-top: 2.2mm }
+.chips span { background: var(--soft); border-radius: 1.5mm; padding: 1mm 2mm; font-size: 10pt }
+.chips span small { color: var(--mut); margin-right: 1mm; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; font-weight: 700 }
+.h .ind { font-size: 10pt; margin-top: 2mm }
+.h .ind b { color: var(--mut); font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; margin-right: 1mm }
+.h .row { display: flex; gap: 3.5mm; align-items: center; margin-top: 2.6mm }
+.h .prc { margin-top: 0; flex: 1; padding: 2.6mm 3.4mm }
+.h .prc .av { font-size: 18pt }
+.h .q { width: 24mm; height: 24mm; flex: none }
+.h .fx { grid-column: 1 / -1; margin-top: -1mm }
+.h .fx .kv .r { padding: 1.1mm 0; font-size: 10.5pt }
+.h .fx .dual { font-size: 10.5pt }
+.h .fx .dual th, .h .fx .dual td { padding: 1mm 1.8mm }
+.h .fx .cx { font-size: 10.5pt; color: var(--mut); margin-top: 1.6mm }
+.h .fx .cx b { color: var(--ink) }
+
+/* ---------- cartões (itens e acessórios) ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm }
+.c { border: .3mm solid var(--line); border-radius: 2.5mm; padding: 3mm; display: flex; flex-direction: column; min-height: 0 }
+.c .ph { height: 39mm; border: 0; border-radius: 1.5mm; margin-bottom: 2.6mm; padding: 1mm }
+.c .mc { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--md) }
+.c .nm { font: 700 13pt/1.22 "Inter Display", Inter }
+.c .tg { font-size: 10.5pt; color: var(--mut); margin-top: .8mm; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden }
+.c ul { margin-top: 1.6mm; font-size: 10.5pt; line-height: 1.38 }
+.c ul li span { color: var(--mut) }
+.c .ft2 { margin-top: auto; padding-top: 2mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 2mm }
+.c .pv { font: 800 13pt/1.1 "Inter Display", Inter }
+.c .pv small { display: block; font: 500 9pt Inter; color: var(--mut); margin-top: .3mm }
+.c .pv.ask { font: 700 11pt Inter; color: var(--md) }
+.c .cd { font-size: 10pt; color: var(--mut); text-align: right; white-space: nowrap }
+
+/* ---------- capítulos ---------- */
+.abre .hero { width: 210mm; height: auto }
+.abre .ab { padding: 8mm 14mm 0 }
+.abre.col .ab { display: grid; grid-template-columns: 92mm 1fr; gap: 8mm; padding-top: 14mm }
+.abre.col .ab .hero { width: 92mm; border-radius: 3mm }
+.abre .ab h1 { font-size: 40.5pt; letter-spacing: -.025em; margin-top: 1.6mm }
+.abre .ab .intro { font-size: 14pt; line-height: 1.45; color: #3b4048; margin-top: 3mm; max-width: 160mm }
+.stats { display: flex; gap: 3mm; margin-top: 5mm; flex-wrap: wrap }
+.stats div { background: var(--soft); border-radius: 2.5mm; padding: 2.6mm 3.6mm }
+.stats small { display: block; font-size: 9pt; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); font-weight: 700 }
+.stats b { font: 700 14.5pt/1.2 "Inter Display", Inter }
+.lista { margin: 6mm 14mm 0; border-top: .3mm solid var(--line); padding-top: 3mm }
+.lista h4 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); margin-bottom: 1.6mm }
+.lista ul { columns: 2; column-gap: 8mm }
+.lista ul.c3 { columns: 3 }
+.lista li { break-inside: avoid; display: flex; gap: 2mm; align-items: baseline; font-size: 11pt; padding: .9mm 0 }
+.lista li a { display: flex; width: 100%; gap: 2mm; align-items: baseline }
+.lista li .d { flex: 1; border-bottom: .3mm dotted #b9bec5; transform: translateY(-.8mm) }
+.lista li b { font-weight: 800; color: var(--md) }
+.mos { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 0 14mm; padding-top: 8mm }
+.mos .ph { height: 62mm; padding: 4mm }
+.cap-hd { border-left: 1.6mm solid var(--mc); padding: 1mm 0 1mm 5mm; margin: 2mm 0 4mm }
+.cap-hd .lg { height: 9mm; width: auto; margin-bottom: 2.4mm; border-radius: 1mm }
+.cap-hd h2 { font-size: 26.5pt; letter-spacing: -.02em; margin-top: .8mm }
+.cap-hd p { font-size: 12pt; color: #3b4048; margin-top: 1.6mm; max-width: 165mm }
+.esc { margin-bottom: 1mm }
+.esc li { position: relative; padding: 0 0 1.6mm 5mm; font-size: 11.5pt }
+.esc li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 2.6mm; height: 2.6mm; background: var(--mc); border-radius: .5mm }
+table.cmp { width: 100%; border-collapse: collapse; font-size: 10pt }
+.cmp th, .cmp td { text-align: left; padding: 1.5mm 1.8mm; border-bottom: .3mm solid var(--line); vertical-align: middle }
+.cmp thead th { background: var(--dark); color: #fff; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .04em; font-weight: 700 }
+.cmp tbody th { font-weight: 700 }
+.cmp .m { display: flex; align-items: center; gap: 2mm }
+.cmp .m .ph { width: 14mm; height: 14mm; flex: none; border: 0; padding: 0 }
+.cmp td.best { color: var(--ok); font-weight: 800 }
+.cmp td.pv { font-weight: 800; white-space: nowrap }
+.cmp td.pr { font-weight: 800; color: var(--md); text-align: right }
+.nota { font-size: 9.5pt; color: var(--mut); margin-top: 1.6mm }
+
+/* ---------- modo de uso ---------- */
+.g-hd { background: var(--dark); color: #fff; border-radius: 3mm; padding: 5mm 6mm; margin-bottom: 1mm }
+.g-hd .eb { color: var(--mc) }
+.g-hd h2 { font-size: 22.5pt; margin-top: 1mm }
+.g-hd p { font-size: 11pt; opacity: .8; margin-top: 1.2mm }
+.gs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm }
+.gs li { display: grid; grid-template-columns: 9mm 1fr; gap: 2.8mm; font-size: 11pt; line-height: 1.45 }
+.gs li .n { width: 9mm; height: 9mm; border-radius: 50%; background: var(--mc); color: var(--mt); font-weight: 800; font-size: 12pt; display: flex; align-items: center; justify-content: center }
+.gs li b { display: block; font-size: 11.5pt; margin-bottom: .3mm }
+.gc { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm }
+.gc .gi { background: var(--soft); border-radius: 2.5mm; padding: 2.8mm 3.2mm; font-size: 10.5pt; line-height: 1.42 }
+.gc .gi b { display: block; font-size: 11pt; margin-bottom: .4mm }
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start }
+table.t2 { width: 100%; border-collapse: collapse; font-size: 10.5pt }
+.t2 th, .t2 td { text-align: left; padding: 1.5mm 2mm; border-bottom: .3mm solid var(--line) }
+.t2 thead th { background: var(--mc); color: var(--mt); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .04em }
+.t2 td.n { font-weight: 800; text-align: right }
+.calc p { font-size: 11pt; line-height: 1.5 }
+.calc p + p { margin-top: 2mm }
+
+/* ---------- índice A–Z ---------- */
+.idx { columns: 2; column-gap: 8mm }
+.idx li { break-inside: avoid; font-size: 10pt; padding: .75mm 0; border-bottom: .3mm solid var(--line) }
+.idx li a { display: flex; gap: 1.6mm; align-items: baseline }
+.idx li span { flex: 1 }
+.idx li small { color: var(--mut); font-size: 9pt }
+.idx li b { color: var(--md); font-weight: 800 }
+.idx li.l { border: 0; font: 800 12.5pt "Inter Display", Inter; color: var(--md); padding-top: 2mm }
+
+/* ---------- capa ---------- */
+.capa .foto { width: 210mm; height: auto }
+.capa .band { flex: 1; background: var(--mc); color: var(--mt); padding: 10mm 14mm 0; display: flex; flex-direction: column }
+.capa .band .eb { color: var(--mt); opacity: .85 }
+.capa .band h1 { font-size: 46pt; letter-spacing: -.03em; line-height: 1; margin-top: 2.5mm }
+.capa .band h1 span { display: block; font-size: 23.5pt; letter-spacing: -.01em; margin-top: 2.5mm; font-weight: 600 }
+.capa .band p { font-size: 13.5pt; line-height: 1.45; margin-top: 4.5mm; max-width: 150mm }
+.chips2 { display: flex; gap: 2.4mm; margin-top: 5mm; flex-wrap: wrap }
+.chips2 span { border: .35mm solid currentColor; border-radius: 5mm; padding: 1.2mm 3.4mm; font-size: 10.5pt; font-weight: 700 }
+.capa .base { flex: none; background: var(--dark); color: #fff; padding: 5.5mm 14mm; display: flex; align-items: center; gap: 5mm }
+.capa .base .sl { width: 21mm; height: 21mm; background: #fff; border-radius: 2.5mm; padding: 1mm; flex: none }
+.capa .base .sl img { width: 100%; height: 100%; object-fit: contain }
+.capa .base .tx { flex: 1; font-size: 11pt; line-height: 1.4 }
+.capa .base .tx b { display: block; font: 700 15pt "Inter Display", Inter }
+.capa .base .fone { text-align: right; font-size: 10pt; opacity: .95 }
+.capa .base .fone b { display: block; font: 800 18pt "Inter Display", Inter; color: #fff; margin-top: .5mm }
+.capa .base .ml { height: 11mm; width: auto; border-radius: 1mm }
+.capa .topo { flex: none; background: var(--mc); color: var(--mt); padding: 16mm 14mm 9mm }
+.capa .topo .ml { height: 17mm; width: auto; border-radius: 1.5mm }
+.capa .topo h1 { font-size: 44.5pt; letter-spacing: -.03em; line-height: 1; margin-top: 8mm }
+.capa .topo h1 span { display: block; font-size: 22.5pt; font-weight: 600; margin-top: 2.5mm; letter-spacing: -.01em }
+.capa .topo p { font-size: 13pt; margin-top: 4mm; max-width: 150mm; line-height: 1.45 }
+.capa .grade { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 3mm; padding: 6mm 14mm }
+.capa .grade .ph { padding: 3mm; min-height: 0 }
+
+/* ---------- páginas da loja ---------- */
+.loja .bd { padding-top: 8mm }
+.loja .top2 { display: grid; grid-template-columns: 1fr 74mm; gap: 7mm; align-items: start }
+.loja h1 { font-size: 29pt; letter-spacing: -.02em; margin-top: 1.5mm }
+.loja .lead { font-size: 13pt; color: #3b4048; margin-top: 3mm; line-height: 1.5 }
+.loja .foto2 { width: 74mm; height: auto; border-radius: 3mm }
+.loja .sl2 { width: 40mm; height: auto; margin: 0 auto }
+.vant { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 7mm }
+.vant div { background: var(--soft); border-radius: 2.5mm; padding: 3.4mm 3.6mm; font-size: 10.5pt; line-height: 1.4; color: #3b4048 }
+.vant b { display: block; font: 700 13pt/1.2 "Inter Display", Inter; color: var(--ink); margin-bottom: .8mm }
+.vant i { display: block; width: 6mm; height: 1.2mm; background: var(--mc); border-radius: .6mm; margin-bottom: 2.2mm }
+.lojas { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 6mm }
+.lojas div { border: .3mm solid var(--line); border-radius: 2.5mm; padding: 3.4mm 3.8mm; font-size: 10.5pt; line-height: 1.45 }
+.lojas b { display: block; font: 700 13pt "Inter Display", Inter; margin-bottom: .6mm }
+.lojas small { display: block; color: var(--mut); margin-top: 1.2mm; font-size: 10pt }
+.como { margin-top: 6mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm }
+.como div { font-size: 10pt; line-height: 1.4; color: #3b4048; border-top: .6mm solid var(--mc); padding-top: 2mm }
+.como b { display: block; color: var(--ink); font-size: 11pt; margin-bottom: .6mm }
+.cta { margin-top: 6mm; background: var(--dark); color: #fff; border-radius: 3mm; padding: 4.5mm 5mm; display: flex; gap: 5mm; align-items: center }
+.cta .q { width: 26mm; height: 26mm; background: #fff; border-radius: 1.5mm; padding: 1mm; flex: none }
+.cta b { display: block; font: 800 20pt "Inter Display", Inter }
+.cta p { font-size: 11pt; opacity: .85; margin-top: 1mm; line-height: 1.45 }
+.cta .btn-wa { font-size: 10.5pt; padding: 1.6mm 3.4mm; margin-top: 2.4mm }
+.sum { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 5mm; margin-top: 4mm }
+.sum a { display: grid; grid-template-columns: 30mm 1fr auto; gap: 3.4mm; align-items: center; border-bottom: .3mm solid var(--line); padding-bottom: 1.6mm }
+.sum .ph { width: 30mm; height: 19mm; border-radius: 1.6mm; border: 0; padding: 0; background: var(--soft) }
+.sum .ph.cv img { object-fit: contain }
+.sum small { display: block; font-size: 9.5pt; color: var(--mut); font-weight: 700; text-transform: uppercase; letter-spacing: .06em }
+.sum b { display: block; font: 700 13pt/1.2 "Inter Display", Inter }
+.sum span.qt { display: block; font-size: 10pt; color: var(--mut) }
+.sum .pn { font: 800 16pt "Inter Display", Inter; color: var(--md) }
+table.trab { width: 100%; border-collapse: collapse; margin-top: 5mm; font-size: 11.5pt }
+.trab td { padding: 2.3mm 2mm; border-bottom: .3mm solid var(--line); vertical-align: middle }
+.trab td:first-child { font-weight: 600 }
+.trab td.cap { color: var(--md); font-weight: 800; white-space: nowrap }
+.trab td.pn { font: 800 13.5pt "Inter Display", Inter; text-align: right; width: 12mm }
+.fim { background: var(--mc); color: var(--mt) }
+.fim .in { flex: 1; padding: 18mm 16mm 12mm; display: flex; flex-direction: column }
+.fim .ml { height: 13mm; width: auto; border-radius: 1.2mm; align-self: flex-start }
+.fim h1 { font-size: 40.5pt; letter-spacing: -.03em; line-height: 1.02; margin-top: 12mm }
+.fim .big { font: 800 31.5pt "Inter Display", Inter; margin-top: 5mm; letter-spacing: -.01em }
+.fim .zap { display: flex; gap: 6mm; align-items: center; margin-top: 8mm }
+.fim .zap .q { width: 40mm; height: 40mm; background: #fff; border-radius: 2.5mm; padding: 1.5mm; flex: none }
+.fim .zap p { font-size: 13pt; line-height: 1.5 }
+.fim .lj { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: auto; font-size: 11pt; line-height: 1.5 }
+.fim .lj b { display: block; font: 700 13.5pt "Inter Display", Inter }
+.fim .disc { margin-top: 7mm; font-size: 9.5pt; line-height: 1.45; opacity: .85; border-top: .3mm solid currentColor; padding-top: 3mm }
+.fim .sl { background: #fff; border-radius: 3mm; width: 26mm; height: 26mm; padding: 1.2mm; position: absolute; right: 16mm; top: 15mm }
+.fim .sl img { width: 100%; height: 100% }
+.capa .band h1.lg { font-size: 37pt }
+.tira { display: flex; gap: 3mm; margin-top: auto; padding-bottom: 7mm }
+.tira div { flex: 1 1 0; min-width: 0; background: #fff; border-radius: 2.5mm; padding: 2mm 2mm 1.8mm; color: var(--ink); text-align: center; font-size: 10pt; font-weight: 700; line-height: 1.2 }
+.tira .ph { height: 22mm; border: 0; padding: 0; margin-bottom: 1.4mm; border-radius: 1.5mm }
+.fim .chips2 { display: flex; gap: 2.4mm; margin-top: 9mm; flex-wrap: wrap }
+.fim .chips2 span { border: .35mm solid currentColor; border-radius: 5mm; padding: 1.4mm 3.6mm; font-size: 11pt; font-weight: 700 }
+
+/* ---------- produto apertado (o paginador usa quando assim ele cabe numa página só): só encurta espaços e a foto, a letra não diminui ---------- */
+.p-top.ap .p-nome { font-size: 26pt }
+.p-top.ap .p-tag { margin: 1mm 0 3mm }
+.p-top.ap .p-fotos { --fh: 96mm }
+.p-top.ap2 .p-fotos { --fh: 76mm }
+.p-top.ap .p-keys { margin-top: 3mm }
+.p-top.ap .k { min-height: 16mm; padding: 2mm 2.6mm }
+.p-top.ap .p-info { margin-top: 3mm }
+.sh.ap { margin: 4mm 0 2mm }
+.p-sobre.ap.f { grid-template-columns: 62mm 1fr; gap: 4mm }
+.p-sobre.ap .vida { width: 62mm }
+.eqs.ap { gap: 2mm 5mm; margin-top: 2.4mm }
+.oks.ap { margin-top: 2.4mm }
+.oks.ap li { padding-bottom: 1mm }
+.kv.ap .r { padding: .9mm 0 }
+table.dual.ap th, table.dual.ap td { padding: .9mm 1.8mm }
+.caixa.ap li { padding-bottom: .8mm }
+.steps.ap { gap: 2mm 5mm }
+.box.ap { padding: 2.4mm 3.2mm; margin-top: 2.4mm }
+.box.ap ul { columns: 1 }
+.box.ap.ok:has(+ .box.ap.warn), .box.ap.ok + .box.ap.warn { display: inline-block; vertical-align: top; width: calc(50% - 1.6mm) }
+.box.ap.ok + .box.ap.warn { margin-left: 3.2mm }
+.box.ap li { padding-bottom: .8mm }
+.dica.ap { margin-top: 2.4mm; padding: 2.4mm 3.2mm }
+.refl.ap { margin-top: 2.4mm }

@@ -1,0 +1,292 @@
+[
+ {
+  "id": "intro",
+  "passo": "",
+  "titulo": "Como usar os catálogos",
+  "linhas": [
+   [
+    "Olá! Seja bem-vindo à Serrana Ferramentas.",
+    "Olá! Seja bem-vindo à Serrana Ferramentas."
+   ],
+   [
+    "Neste vídeo, eu vou mostrar, com calma, como usar os nossos catálogos no celular.",
+    "Neste vídeo, vou mostrar com calma como usar os nossos catálogos no celular."
+   ]
+  ]
+ },
+ {
+  "id": "abrir",
+  "passo": "1",
+  "titulo": "Abrir o catálogo",
+  "linhas": [
+   [
+    "Os catálogos chegam para você em PDF, pelo WhatsApp.",
+    "Os catálogos chegam para você em PDF, pelo WhatsApp."
+   ],
+   [
+    "Para abrir, toque uma vez em cima do arquivo.",
+    "Para abrir, toque uma vez em cima do arquivo."
+   ],
+   [
+    "Se o celular perguntar, escolha um aplicativo de PDF, ou o Google Drive.",
+    "Se o celular perguntar, escolha um aplicativo de PDF ou o Google Drive."
+   ]
+  ]
+ },
+ {
+  "id": "capa",
+  "passo": "2",
+  "titulo": "A capa",
+  "linhas": [
+   [
+    "Esta é a capa.",
+    "Esta é a capa."
+   ],
+   [
+    "Aqui você vê a marca do catálogo, a data da edição, e o nosso WhatsApp.",
+    "Aqui você vê a marca do catálogo, a data da edição e o nosso WhatsApp."
+   ]
+  ]
+ },
+ {
+  "id": "passar",
+  "passo": "3",
+  "titulo": "Passar as páginas",
+  "linhas": [
+   [
+    "Para passar as páginas, deslize o dedo devagar, de baixo para cima.",
+    "Para passar as páginas, deslize o dedo devagar, de baixo para cima."
+   ],
+   [
+    "Para voltar, é só deslizar de cima para baixo.",
+    "Para voltar, é só deslizar de cima para baixo."
+   ]
+  ]
+ },
+ {
+  "id": "zoom",
+  "passo": "4",
+  "titulo": "Aumentar e diminuir",
+  "linhas": [
+   [
+    "Quer ver melhor? Coloque dois dedos na tela, e afaste os dedos, para aumentar.",
+    "Quer ver melhor? Coloque dois dedos na tela e afaste os dedos para aumentar."
+   ],
+   [
+    "Para diminuir, junte os dedos de novo.",
+    "Para diminuir, junte os dedos de novo."
+   ]
+  ]
+ },
+ {
+  "id": "sumario",
+  "passo": "5",
+  "titulo": "Sumário e guia rápido",
+  "linhas": [
+   [
+    "Logo no começo, está o sumário, com todos os capítulos e o número da página.",
+    "Logo no começo está o sumário, com todos os capítulos e o número da página."
+   ],
+   [
+    "Na página seguinte, tem uma tabela que ajuda você a escolher a máquina certa.",
+    "Na página seguinte, uma tabela ajuda você a escolher a máquina certa."
+   ],
+   [
+    "Procure o serviço que você quer fazer, e veja a máquina indicada.",
+    "Procure o serviço que você quer fazer e veja a máquina indicada."
+   ]
+  ]
+ },
+ {
+  "id": "tocar",
+  "passo": "6",
+  "titulo": "Ir direto para a página",
+  "linhas": [
+   [
+    "E tanto no sumário quanto nessa tabela, basta tocar no nome, e o catálogo leva você direto para a página que você quer.",
+    "No sumário e nessa tabela, basta tocar no nome: o catálogo leva você direto para a página que você quer."
+   ]
+  ]
+ },
+ {
+  "id": "capitulo",
+  "passo": "7",
+  "titulo": "Capítulos e comparativo",
+  "linhas": [
+   [
+    "Cada capítulo começa com esta abertura.",
+    "Cada capítulo começa com esta abertura."
+   ],
+   [
+    "Logo depois, vem uma tabela comparando os modelos, lado a lado: potência, peso e tamanho do sabre.",
+    "Logo depois vem uma tabela comparando os modelos lado a lado: potência, peso e tamanho do sabre."
+   ],
+   [
+    "Toque no modelo, para ir até a página dele.",
+    "Toque no modelo para ir até a página dele."
+   ]
+  ]
+ },
+ {
+  "id": "produto",
+  "passo": "8",
+  "titulo": "A página do produto",
+  "linhas": [
+   [
+    "Na página do produto, você vê a foto grande, o nome, e os números principais da máquina.",
+    "Na página do produto você vê a foto grande, o nome e os números principais da máquina."
+   ],
+   [
+    "Tudo em letra grande, para ler sem esforço.",
+    "Tudo em letra grande, para ler sem esforço."
+   ]
+  ]
+ },
+ {
+  "id": "preco",
+  "passo": "9",
+  "titulo": "Preço e condições",
+  "linhas": [
+   [
+    "Os preços não ficam no catálogo, porque mudam com frequência.",
+    "Os preços não ficam no catálogo, porque mudam com frequência."
+   ],
+   [
+    "Chame a gente, e confirmamos o preço, o estoque e a entrega, na hora.",
+    "Chame a gente: confirmamos o preço, o estoque e a entrega na hora."
+   ],
+   [
+    "Você pode parcelar em até dez vezes sem juros no cartão, ou ganhar cinco por cento de desconto à vista.",
+    "Parcele em até 10x sem juros no cartão ou ganhe 5% de desconto à vista."
+   ]
+  ]
+ },
+ {
+  "id": "whats",
+  "passo": "10",
+  "titulo": "Pedir pelo WhatsApp",
+  "linhas": [
+   [
+    "Gostou da máquina? Toque no botão verde: Pedir no WhatsApp.",
+    "Gostou da máquina? Toque no botão verde “Pedir no WhatsApp”."
+   ],
+   [
+    "A conversa abre com a mensagem pronta, já com o nome e o código do produto.",
+    "A conversa abre com a mensagem pronta, já com o nome e o código do produto."
+   ],
+   [
+    "Depois, é só tocar no botão de enviar, e pronto.",
+    "Depois, é só tocar no botão de enviar, e pronto."
+   ]
+  ]
+ },
+ {
+  "id": "qr",
+  "passo": "11",
+  "titulo": "QR Code",
+  "linhas": [
+   [
+    "Estes quadradinhos são QR Codes.",
+    "Estes quadradinhos são QR Codes."
+   ],
+   [
+    "Se o catálogo estiver impresso, ou aberto em outra tela, aponte a câmera do celular para eles.",
+    "Se o catálogo estiver impresso ou aberto em outra tela, aponte a câmera do celular para eles."
+   ],
+   [
+    "O primeiro abre as fotos e a compra no site. O segundo mostra a máquina funcionando.",
+    "O primeiro abre as fotos e a compra no site. O segundo mostra a máquina funcionando."
+   ]
+  ]
+ },
+ {
+  "id": "ficha",
+  "passo": "12",
+  "titulo": "Destaques e ficha técnica",
+  "linhas": [
+   [
+    "Nas páginas seguintes, vêm os destaques da máquina, e a ficha técnica completa.",
+    "Nas páginas seguintes vêm os destaques da máquina e a ficha técnica completa."
+   ]
+  ]
+ },
+ {
+  "id": "modo",
+  "passo": "13",
+  "titulo": "Modo de uso",
+  "linhas": [
+   [
+    "No fim de cada capítulo, fica o modo de uso: o passo a passo, e os cuidados de segurança.",
+    "No fim de cada capítulo fica o modo de uso: o passo a passo e os cuidados de segurança."
+   ],
+   [
+    "Nas moto-serras, tem até a tabela da mistura do combustível.",
+    "Nas motosserras tem até a tabela da mistura do combustível."
+   ]
+  ]
+ },
+ {
+  "id": "abas",
+  "passo": "14",
+  "titulo": "Abas dos capítulos",
+  "linhas": [
+   [
+    "Repare na aba laranja, na lateral da página.",
+    "Repare na aba laranja, na lateral da página."
+   ],
+   [
+    "Ela mostra em qual capítulo você está.",
+    "Ela mostra em qual capítulo você está."
+   ]
+  ]
+ },
+ {
+  "id": "indice",
+  "passo": "15",
+  "titulo": "Índice de A a Z",
+  "linhas": [
+   [
+    "E no final, fica o índice em ordem alfabética, com todos os produtos e a página de cada um.",
+    "No final fica o índice de A a Z, em ordem alfabética, com todos os produtos e a página de cada um."
+   ],
+   [
+    "Também é só tocar no nome, para ir direto.",
+    "Também é só tocar no nome para ir direto."
+   ]
+  ]
+ },
+ {
+  "id": "marcas",
+  "passo": "16",
+  "titulo": "Outras marcas",
+  "linhas": [
+   [
+    "Os catálogos das outras marcas, como DeWalt e Makita, funcionam do mesmo jeito.",
+    "Os catálogos das outras marcas, como DeWalt e Makita, funcionam do mesmo jeito."
+   ]
+  ]
+ },
+ {
+  "id": "fim",
+  "passo": "",
+  "titulo": "Fale com a gente",
+  "linhas": [
+   [
+    "Ficou com alguma dúvida? Chame a gente no WhatsApp:",
+    "Ficou com alguma dúvida? Chame a gente no WhatsApp:"
+   ],
+   [
+    "trinta e sete, nove, nove, um, zero, dois, três, um, um, sete.",
+    "(37) 99102-3117"
+   ],
+   [
+    "Nossas lojas ficam em Nova Serrana e em Moema.",
+    "Nossas lojas ficam em Nova Serrana e em Moema."
+   ],
+   [
+    "E se gostou de alguma máquina, é só chamar. Obrigado, e até logo!",
+    "Gostou de alguma máquina? É só chamar. Obrigado e até logo!"
+   ]
+  ]
+ }
+]

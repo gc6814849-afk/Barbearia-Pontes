@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Video</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0907;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:0;background:radial-gradient(110% 75% at 50% 40%,#3b2b1f 0%,#22180f 42%,#0c0907 100%)}
+#bok{position:absolute;inset:0}
+.bk{position:absolute;border-radius:50%}
+#desk{position:absolute;left:-10%;right:-10%;bottom:-6%;height:46%;background:radial-gradient(60% 55% at 50% 0%,rgba(255,170,90,.10),rgba(0,0,0,0) 70%);}
+#grain{position:absolute;left:-128px;top:-128px;width:1336px;height:2176px;background:url(grain.png);opacity:.07;mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 50%,rgba(0,0,0,.6) 100%)}
+
+#world{position:absolute;inset:0}
+#phone{position:absolute;left:0;top:0;width:600px;height:1240px;transform-origin:0 0;perspective:2600px}
+#tilt{position:absolute;inset:0;transform-style:preserve-3d}
+#shadow{position:absolute;left:30px;right:30px;top:60px;bottom:-30px;border-radius:90px;background:rgba(0,0,0,.55);filter:blur(46px)}
+#frame{position:absolute;inset:0;border-radius:96px;background:linear-gradient(135deg,#6b6d72 0%,#2b2c30 18%,#17181a 48%,#3d3f44 78%,#8a8c90 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 0 0 7px #121214,0 2px 1px rgba(255,255,255,.08)}
+#bezel{position:absolute;inset:9px;border-radius:88px;background:#030303;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.sb{position:absolute;width:7px;border-radius:3px;background:linear-gradient(90deg,#1a1b1d,#5a5c60,#26272a)}
+#screen{position:absolute;left:18px;top:18px;width:564px;height:1204px;border-radius:78px;overflow:hidden;background:#fff;transform:translateZ(0)}
+#island{position:absolute;top:15px;left:50%;width:128px;height:38px;margin-left:-64px;background:#000;border-radius:20px;z-index:50}
+#island:after{content:"";position:absolute;right:16px;top:11px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2b3a55,#0a0f18 60%)}
+#glare{position:absolute;left:18px;top:18px;width:564px;height:1204px;border-radius:78px;pointer-events:none;z-index:60;mix-blend-mode:screen}
+
+/* status bar */
+#status{position:absolute;top:0;left:0;right:0;height:52px;z-index:40;font:600 21px Inter;color:#111;display:flex;align-items:center;justify-content:space-between;padding:12px 44px 0 52px}
+#status .ic{display:flex;gap:7px;align-items:center}
+
+/* chat */
+#chat{position:absolute;inset:0;background:#ebe5dd;visibility:hidden}
+#chat .bar{position:absolute;top:0;left:0;right:0;height:132px;background:#f7f7f7;border-bottom:1px solid #d8d8d8;padding-top:52px;display:flex;align-items:center}
+#chat .back{width:44px;height:80px;display:flex;align-items:center;justify-content:center;margin-left:8px}
+.av{width:58px;height:58px;border-radius:50%;background:#fff url(logo.png) center/78% no-repeat;box-shadow:0 0 0 1px #ddd}
+#chat .nm{margin-left:14px}
+#chat .nm b{display:block;font:700 24px Inter;color:#111}
+#chat .nm span{font:400 18px Inter;color:#5f6b66}
+#msgs{position:absolute;top:132px;left:0;right:0;bottom:0;overflow:hidden}
+#msgin{position:absolute;left:0;right:0;top:0}
+.day{position:absolute;left:50%;transform:translateX(-50%);top:18px;background:#fff;border-radius:10px;padding:5px 14px;font:600 16px Inter;color:#667;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub{position:absolute;left:18px;background:#fff;border-radius:6px 20px 20px 20px;box-shadow:0 1px 1.5px rgba(0,0,0,.13);padding:14px 18px 26px;font:400 22px/1.36 Inter;color:#111}
+.bub .tm{position:absolute;right:14px;bottom:7px;font:400 15px Inter;color:#8a8f8c}
+.bub.out{left:auto;right:18px;background:#dff3d2;border-radius:20px 6px 20px 20px}
+.doc{width:450px;padding:10px 10px 30px}
+.doc .in{display:flex;gap:14px;align-items:center;background:#f2f3f3;border-radius:12px;padding:14px}
+.pdf{width:46px;height:58px;flex:none;border-radius:6px;background:#d93025;color:#fff;font:800 14px Inter;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;position:relative}
+.pdf:before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 14px 14px 0;border-color:#f2f3f3 #f2f3f3 #a52117 #a52117}
+.doc b{display:block;font:600 20px/1.25 Inter;color:#111}
+.doc span{display:block;font:400 16px Inter;color:#6b7370;margin-top:5px}
+#inbar{position:absolute;left:0;right:0;bottom:0;padding:12px 14px 30px;display:flex;align-items:flex-end;gap:10px;background:#f0ede8}
+#inbox{flex:1;min-height:62px;background:#fff;border-radius:31px;padding:16px 22px;font:400 22px/1.36 Inter;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+#inbox .ph{color:#999}
+#sendb{width:62px;height:62px;border-radius:50%;background:#1f9d55;flex:none;display:flex;align-items:center;justify-content:center}
+
+/* sheet */
+#sheetdim{position:absolute;inset:0;background:#000;opacity:0;z-index:20}
+#sheet{position:absolute;left:0;right:0;bottom:0;height:430px;background:#fff;border-radius:34px 34px 0 0;z-index:21;padding:16px 34px 0;transform:translateY(100%)}
+#sheet .grab{width:60px;height:6px;border-radius:3px;background:#ccc;margin:0 auto 24px}
+#sheet h3{font:700 26px Inter;color:#111;margin-bottom:18px}
+.opt{display:flex;align-items:center;gap:22px;height:96px;font:500 25px Inter;color:#111}
+.opt .ico{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+
+/* viewer */
+#viewer{position:absolute;inset:0;background:#dcdce0;visibility:hidden}
+#vbar{position:absolute;top:0;left:0;right:0;height:112px;background:#fff;border-bottom:1px solid #d6d6da;padding-top:52px;display:flex;align-items:center;z-index:5}
+#vbar .back{width:54px;display:flex;justify-content:center}
+#vtitle{flex:1;font:600 21px Inter;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vbar .ic{display:flex;gap:22px;padding:0 24px 0 14px}
+#varea{position:absolute;top:112px;left:0;right:0;bottom:0;overflow:hidden}
+#vdoc{position:absolute;left:0;top:0;width:564px;height:10px;transform-origin:0 0}
+.pg{position:absolute;left:8px;width:548px;height:775px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22);display:none}
+#vind{position:absolute;left:16px;top:126px;padding:7px 16px;border-radius:18px;background:rgba(28,28,30,.78);color:#fff;font:600 20px Inter;z-index:6;opacity:0}
+#vflash{position:absolute;top:112px;left:0;right:0;bottom:0;background:#fff;opacity:0;z-index:4}
+
+/* overlays inside screen */
+#hl,#touch{position:absolute;inset:0;z-index:30;pointer-events:none}
+.ring{position:absolute;border:5px solid #ffc21a;border-radius:14px;box-shadow:0 0 0 3000px rgba(10,10,10,.34),0 0 28px rgba(255,194,26,.75),inset 0 0 18px rgba(255,194,26,.35)}
+.lbl{position:absolute;white-space:nowrap;background:#ffc21a;color:#141414;font:800 22px Inter;padding:8px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tch{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:radial-gradient(circle,rgba(70,70,70,.30) 0,rgba(30,30,30,.48) 100%);border:4px solid #fff;box-shadow:0 0 0 3px rgba(255,138,42,.9),0 12px 26px rgba(0,0,0,.45)}
+.rip{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:5px solid #ffc21a}
+
+/* header + captions */
+#hdr{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(rgba(11,9,7,.96) 0%,rgba(11,9,7,.88) 62%,rgba(11,9,7,0) 100%);z-index:80}
+#hstep{position:absolute;top:74px;left:0;right:0;text-align:center;font:800 28px Inter;letter-spacing:.2em;color:#ff8a2a}
+#htitle{position:absolute;top:116px;left:40px;right:40px;text-align:center;font:800 70px/1.1 "Inter Display";color:#fff;letter-spacing:-.012em}
+#prog{position:absolute;top:226px;left:150px;width:780px;height:9px;display:flex;gap:7px}
+#prog i{flex:1;border-radius:5px;background:rgba(255,255,255,.17)}
+#prog i.on{background:#ff8a2a}
+#prog i.cur{background:#ffc21a}
+#capw{position:absolute;left:50px;right:50px;bottom:66px;z-index:90;display:flex;justify-content:center}
+#cap{background:rgba(14,11,9,.86);border:1px solid rgba(255,255,255,.10);border-radius:30px;padding:26px 40px 28px;color:#fff;font:600 47px/1.28 Inter;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:980px}
+#cap.num{font:800 76px/1.1 Inter;letter-spacing:.01em;color:#ffc21a}
+
+/* intro / end cards */
+#intro,#end{position:absolute;left:0;right:0;z-index:70;text-align:center;opacity:0}
+#intro{top:300px}
+.lcard{width:220px;height:250px;margin:0 auto;background:#fff url(logo.png) center/86% no-repeat;border-radius:36px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#intro h1{font:800 92px/1.05 "Inter Display";color:#fff;margin-top:56px;letter-spacing:-.015em}
+#intro p{font:500 38px/1.35 Inter;color:#e9d8c8;margin-top:26px}
+#intro .tag{display:inline-block;margin-top:34px;padding:12px 26px;border-radius:40px;border:2px solid #ff8a2a;color:#ffb27a;font:700 28px Inter;letter-spacing:.06em}
+#end{top:330px}
+#end .lcard{width:200px;height:228px}
+#end h2{font:800 76px/1.08 "Inter Display";color:#fff;margin-top:44px}
+#end .wa{margin:40px auto 0;width:900px;padding:30px 20px 34px;border-radius:34px;background:#1f9d55;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#end .wa small{display:block;font:700 30px Inter;color:#dff7e8;letter-spacing:.12em}
+#end .wa div{font:800 96px/1.1 Inter;color:#fff;margin-top:6px;letter-spacing:.01em}
+#end .wa div span{transition:none}
+#end .lj{display:flex;gap:26px;justify-content:center;margin-top:40px}
+#end .lj div{width:437px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:24px 28px}
+#end .lj b{display:block;font:800 36px Inter;color:#fff}
+#end .lj span{display:block;font:500 26px/1.35 Inter;color:#e6d6c6;margin-top:8px}
+#end .hr{font:500 28px Inter;color:#cdb9a6;margin-top:30px}
+</style>
+<script src="tl.js"></script>
+</head><body>
+<div id="stage">
+ <div id="bg"></div><div id="desk"></div><div id="bok"></div>
+ <div id="world">
+  <div id="phone"><div id="tilt">
+   <div id="shadow"></div>
+   <div class="sb" style="left:-4px;top:250px;height:62px"></div>
+   <div class="sb" style="left:-4px;top:336px;height:104px"></div>
+   <div class="sb" style="left:-4px;top:462px;height:104px"></div>
+   <div class="sb" style="right:-4px;top:370px;height:160px"></div>
+   <div id="frame"></div><div id="bezel"></div>
+   <div id="screen">
+    <div id="status"><span id="clock">10:30</span><span class="ic">
+     <svg width="30" height="20" viewBox="0 0 30 20"><rect x="0" y="13" width="5" height="7" rx="1.5" fill="currentColor"/><rect x="8" y="9" width="5" height="11" rx="1.5" fill="currentColor"/><rect x="16" y="5" width="5" height="15" rx="1.5" fill="currentColor"/><rect x="24" y="0" width="5" height="20" rx="1.5" fill="currentColor"/></svg>
+     <svg width="28" height="20" viewBox="0 0 28 20"><path d="M14 19l4.2-4.6a6 6 0 0 0-8.4 0zM5.4 9.8a12.3 12.3 0 0 1 17.2 0l2.8-3A16.3 16.3 0 0 0 2.6 6.8zM14 0" fill="currentColor"/><path d="M1 4.6a19 19 0 0 1 26 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+     <svg width="44" height="22" viewBox="0 0 44 22"><rect x="1" y="1" width="37" height="20" rx="6" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><rect x="4" y="4" width="27" height="14" rx="3.5" fill="currentColor"/><rect x="40" y="7" width="3" height="8" rx="1.5" fill="currentColor" fill-opacity=".45"/></svg>
+    </span></div>
+
+    <div id="chat">
+     <div class="bar"><div class="back"><svg width="18" height="32" viewBox="0 0 18 32"><path d="M15 3L3 16l12 13" stroke="#1f7a4a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="av"></div><div class="nm"><b>Serrana Ferramentas</b><span>online</span></div></div>
+     <div id="msgs"><div id="msgin">
+      <div class="day">Hoje</div>
+      <div class="bub" style="top:64px;width:430px">Olá! Aqui estão os nossos catálogos. Qualquer dúvida, é só chamar.<span class="tm">09:12</span></div>
+      <div class="bub doc" id="d1" style="top:222px"><div class="in"><div class="pdf">PDF</div><div><b>Catálogo STIHL Serrana Ferramentas.pdf</b><span>240 páginas · PDF · 29 MB</span></div></div><span class="tm">09:12</span></div>
+      <div class="bub doc" id="d2" style="top:386px"><div class="in"><div class="pdf">PDF</div><div><b>Catálogo DeWalt Serrana Ferramentas.pdf</b><span>62 páginas · PDF · 5 MB</span></div></div><span class="tm">09:13</span></div>
+      <div class="bub doc" id="d3" style="top:550px"><div class="in"><div class="pdf">PDF</div><div><b>Catálogo Makita Serrana Ferramentas.pdf</b><span>68 páginas · PDF · 6 MB</span></div></div><span class="tm">09:13</span></div>
+      <div class="bub out" id="sent" style="top:722px;width:452px;opacity:0">Olá! Vi no catálogo da Serrana Ferramentas: STIHL MS 162, cód. 08283. Quero comprar / saber mais.<span class="tm">10:31 ✓✓</span></div>
+     </div></div>
+     <div id="inbar"><div id="inbox"><span class="ph">Mensagem</span></div><div id="sendb"><svg id="micic" width="26" height="34" viewBox="0 0 26 34"><rect x="7" y="1" width="12" height="21" rx="6" fill="#fff"/><path d="M2 15a11 11 0 0 0 22 0M13 26v6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg id="sendic" width="30" height="30" viewBox="0 0 30 30" style="display:none"><path d="M3 15L27 3l-6 24-6-10z" fill="#fff"/><path d="M15 17L27 3" stroke="#1f9d55" stroke-width="2"/></svg></div></div>
+     <div id="sheetdim"></div>
+     <div id="sheet"><div class="grab"></div><h3>Abrir com</h3>
+      <div class="opt" id="o1"><div class="ico" style="background:#fde8e6"><div class="pdf" style="transform:scale(.8)">PDF</div></div>Leitor de PDF</div>
+      <div class="opt" id="o2"><div class="ico" style="background:#e7eefc"><svg width="40" height="34" viewBox="0 0 40 34"><path d="M3 6a4 4 0 0 1 4-4h9l4 5h13a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#5b7fd6"/></svg></div>Google Drive</div>
+     </div>
+    </div>
+
+    <div id="viewer">
+     <div id="vbar"><div class="back"><svg width="18" height="32" viewBox="0 0 18 32"><path d="M15 3L3 16l12 13" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="vtitle">Catálogo STIHL Serrana Ferramentas</div><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="12" cy="12" r="9" stroke="#222" stroke-width="3" fill="none"/><path d="M19 19l8 8" stroke="#222" stroke-width="3.4" stroke-linecap="round"/></svg><svg width="8" height="30" viewBox="0 0 8 30"><circle cx="4" cy="4" r="3.2" fill="#222"/><circle cx="4" cy="15" r="3.2" fill="#222"/><circle cx="4" cy="26" r="3.2" fill="#222"/></svg></div></div>
+     <div id="varea"><div id="vdoc"></div></div>
+     <div id="vflash"></div>
+     <div id="vind">1 / 240</div>
+    </div>
+
+    <div id="hl"></div><div id="touch"></div>
+   </div>
+   <div id="island"></div>
+   <div id="glare"></div>
+  </div></div>
+ </div>
+
+ <div id="intro"><div class="lcard"></div><h1>Como usar os<br>nossos catálogos</h1><p>Passo a passo, com calma,<br>direto no seu celular</p><div class="tag">SERRANA FERRAMENTAS</div></div>
+ <div id="end"><div class="lcard"></div><h2>Fale com a gente</h2>
+  <div class="wa"><small>WHATSAPP</small><div id="endnum"></div></div>
+  <div class="lj"><div><b>Nova Serrana · MG</b><span>Av. José Batista Filho, 2044<br>Park D Gumercinda Martins</span></div><div><b>Moema · MG</b><span>R. Tupis, 747<br>CEP 35604-000</span></div></div>
+  <div class="hr">Seg. a sex. 7h30 às 17h30 · Sáb. 8h às 12h</div>
+ </div>
+
+ <div id="hdr"><div id="hstep"></div><div id="htitle"></div><div id="prog"></div></div>
+ <div id="capw"><div id="cap"></div></div>
+ <div id="grain"></div><div id="vig"></div>
+</div>
+
+<script>
+"use strict";
+// ---------- helpers ----------
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const easeOut=k=>1-Math.pow(1-k,3);
+function prog(t,a,b,f=ease){return f(clamp((t-a)/(b-a),0,1));}
+function kf(t,keys,f=ease){ // keys [[t,v],...]; v number or object
+  if(t<=keys[0][0])return keys[0][1];
+  for(let i=1;i<keys.length;i++){const [t1,v1]=keys[i],[t0,v0]=keys[i-1];
+    if(t<=t1){const k=t1>t0?f((t-t0)/(t1-t0)):1;
+      if(typeof v0==="number")return lerp(v0,v1,k);
+      const o={};for(const key in v0)o[key]=lerp(v0[key],v1[key],k);return o;}}
+  return keys[keys.length-1][1];
+}
+function win(t,a,b,fi=.35,fo=.35){if(t<a-0.0001||t>b+fo)return 0;if(t<a+fi)return easeOut((t-a)/fi);if(t<=b)return 1;return 1-prog(t,b,b+fo,x=>x);}
+
+// ---------- viewer geometry ----------
+const PW=548,PH=775,GAP=12,VTOP=112,VH=1092,K=PW/210;
+const docTop=n=>GAP+(n-1)*(PH+GAP);
+const SC=n=>docTop(n)-GAP;
+const PAGES={stihl:[1,2,3,4,5,6,7,8,9,10,11,44,45,220,223,232,237,238,240],dewalt:[1]};
+const TOTAL={stihl:240,dewalt:62};
+const POOL=[7,9,11,45,220,223,238,10];
+const vdoc=document.getElementById("vdoc");
+const IMG={};const POOLIMG=[];
+function mkimg(src){const i=document.createElement("img");i.className="pg";i.src=src;vdoc.appendChild(i);return i;}
+for(const f in PAGES)for(const n of PAGES[f])IMG[f+n]=mkimg((f==="stihl"?"p"+n:"dewalt"+n)+".jpg");
+POOL.forEach((n,k)=>POOLIMG.push(mkimg("p"+n+".jpg")));
+
+// page rect (mm) -> screen coords
+function PR(st,n,r){
+  const z=st.zoom,f=st.zf;
+  const X=8+r[0]*K,Y=docTop(n)+r[1]*K-st.scroll;
+  return [f[0]+z*(X-f[0]),VTOP+f[1]+z*(Y-f[1]),r[2]*K*z,r[3]*K*z];
+}
+function elR(id,pad=0){let e=document.getElementById(id),x=0,y=0;const w=e.offsetWidth,h=e.offsetHeight;while(e&&e.id!=="screen"){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}return [x-pad,y-pad,w+2*pad,h+2*pad];}
+// camera focus helpers: screen rect -> camera
+const NEUTRAL={fx:300,fy:640,s:1};
+function camOn(r,s,dy=0){return {fx:18+r[0]+r[2]/2,fy:18+r[1]+r[3]/2+dy,s:s};}
+
+// ---------- timeline ----------
+const SCN=TL; const SID={};SCN.forEach((s,i)=>{s.i=i;SID[s.id]=s;});
+const STEPS=SCN.filter(s=>s.passo).length;
+
+function base(){return {
+  hdr:1,step:"",title:"",phoneY:0,phoneOp:1,cam:{...NEUTRAL},
+  scr:"viewer",chatOp:0,sheet:0,sheetSel:0,input:"",sent:0,msgY:0,
+  viewerOp:1,viewerX:0,vscale:1,file:"stihl",vtitle:"Catálogo STIHL Serrana Ferramentas",
+  scroll:0,zoom:1,zf:[282,546],flash:0,blur:0,
+  hl:[],touches:[],intro:0,introY:0,end:0,endDigits:0,endLj:0,endHr:0,sway:1};}
+
+// touches
+function tap(st,t,tt,x,y){
+  if(t<tt-.55||t>tt+.8)return;
+  const op=t<tt?prog(t,tt-.55,tt-.25,easeOut):1-prog(t,tt+.35,tt+.8,x=>x);
+  const sc=t<tt-.08?lerp(1.25,1,prog(t,tt-.55,tt-.2)):(t<tt+.18?.8:lerp(.8,1,prog(t,tt+.18,tt+.4)));
+  st.touches.push({x,y,op,sc});
+  if(t>=tt)st.touches.push({x,y,rip:prog(t,tt,tt+.7,easeOut)});
+}
+function swipe(st,t,ta,tb,x,y0,y1){
+  if(t<ta-.3||t>tb+.35)return;
+  const op=t<ta?prog(t,ta-.3,ta,easeOut):(t>tb?1-prog(t,tb,tb+.35,x=>x):1);
+  const y=lerp(y0,y1,prog(t,ta,tb,k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2));
+  st.touches.push({x,y,op,sc:t<ta?.95:.9});
+}
+function pinch(st,t,ta,tb,cx,cy,d0,d1){
+  if(t<ta-.35||t>tb+.4)return;
+  const op=t<ta?prog(t,ta-.35,ta,easeOut):(t>tb?1-prog(t,tb,tb+.4,x=>x):1);
+  const d=lerp(d0,d1,prog(t,ta,tb));const a=-0.9;
+  st.touches.push({x:cx-Math.cos(a)*d/2,y:cy-Math.sin(a)*d/2,op,sc:.92});
+  st.touches.push({x:cx+Math.cos(a)*d/2,y:cy+Math.sin(a)*d/2,op,sc:.92});
+}
+// highlight
+function hl(st,t,a,b,r,label,lpos,fo=.4){const op=win(t,a,b,.4,fo);if(op>0)st.hl.push({r,op,label,lpos:lpos||"top"});}
+function flash(st,t,tt){if(t>=tt&&t<tt+.35)st.flash=Math.max(st.flash,.55*(1-(t-tt)/.35));}
+// scroll with fast fling: blur proportional to speed
+function fling(t,ta,tb,a,b){return kf(t,[[ta,a],[tb,b]],k=>k<.5?8*k*k*k*k:1-Math.pow(-2*k+2,4)/2);}
+
+// ---------- scenes ----------
+const SF={};
+SF.intro=(st,t,S,L,E)=>{
+  st.hdr=0;st.scr="chat";
+  st.intro=prog(t,S.t0+.3,S.t0+1.3,easeOut)*(1-prog(t,E[1]-.4,E[1]+.5));
+  st.introY=-140*prog(t,E[1]-.4,E[1]+.6);
+  st.phoneY=kf(t,[[E[1]+.1,1750],[S.t1,0]]);
+};
+SF.abrir=(st,t,S,L,E)=>{
+  st.scr="chat";
+  const R1=elR("d1",6),d1={x:R1[0],y:R1[1],w:R1[2],h:R1[3]};
+  hl(st,t,L[0]+.6,E[0]+.3,R1,"Catálogo em PDF");
+  st.cam=kf(t,[[S.t0,NEUTRAL],[L[0]+.3,NEUTRAL],[L[0]+1.4,camOn([0,300,564,420],1.35)],[E[1]-.1,camOn([0,300,564,420],1.35)],[E[1]+.9,NEUTRAL]]);
+  const tt=E[1]-.25; tap(st,t,tt,d1.x+235,d1.y+68);
+  if(t>=tt&&t<tt+.25){st.hl.push({r:[d1.x,d1.y,d1.w,d1.h],op:.6*(1-(t-tt)/.25),press:1});}
+  st.sheet=prog(t,E[1]+.35,E[1]+.95)*(1-prog(t,E[2]+.85,E[2]+1.15));
+  const o1=elR("o1"),o2=elR("o2");
+  hl(st,t,L[2]+.4,E[2]+.2,[o1[0]-12,o1[1]-6,o1[2]+24,o2[1]+o2[3]-o1[1]+12],"Escolha um aplicativo","top");
+  const t2=E[2]+.55; tap(st,t,t2,o1[0]+150,o1[1]+o1[3]/2);
+  if(t>t2+.1){st.sheetSel=1;}
+  // open viewer
+  const k=prog(t,t2+.62,t2+1.0);
+  if(k>0){st.scr="both";st.viewerOp=k;st.vscale=lerp(.9,1,k);}
+  if(k>=1){st.scr="viewer";}
+};
+SF.capa=(st,t,S,L,E)=>{
+  const r1=PR(st,1,[10,147,140,44]),r2=PR(st,1,[10,170,186,19]),r3=PR(st,1,[138,268,64,26]);
+  st.cam=kf(t,[[S.t0,NEUTRAL],[L[1]-.2,NEUTRAL],[L[1]+.6,camOn([0,330,564,560],1.38)],[S.t1-.6,camOn([0,330,564,560],1.38)],[S.t1,NEUTRAL]]);
+  hl(st,t,L[0]+.1,E[0]+.35,[10,VTOP+8,544,PH+6],"");
+  hl(st,t,L[1]+.5,L[1]+1.6,r1,"Marca do catálogo","top");
+  hl(st,t,L[1]+1.9,L[1]+2.9,r2,"Data da edição","top");
+  hl(st,t,L[1]+3.2,S.t1-.5,r3,"WhatsApp","top");
+};
+SF.passar=(st,t,S,L,E)=>{
+  const a=L[0]+1.6,b=E[0]+.5,c=L[1]+.8;
+  swipe(st,t,a,a+.55,300,900,430);
+  swipe(st,t,b,b+.55,300,900,430);
+  swipe(st,t,c,c+.55,300,420,890);
+  st.scroll=kf(t,[[a,SC(1)],[a+1.2,SC(2)],[b,SC(2)],[b+1.2,SC(3)],[c,SC(3)],[c+1.2,SC(2)]]);
+};
+SF.zoom=(st,t,S,L,E)=>{
+  st.scroll=SC(2);
+  const cx=165,cy=385; st.zf=[cx,cy-VTOP];
+  const a=L[0]+2.0,b=a+1.3,c=L[1]+.5,d=c+1.3;
+  pinch(st,t,a,b,cx,cy,110,380); pinch(st,t,c,d,cx,cy,380,110);
+  st.zoom=kf(t,[[a,1],[b,2.4],[c,2.4],[d,1]]);
+};
+SF.sumario=(st,t,S,L,E)=>{
+  const a=S.t0+.35; swipe(st,t,a,a+.55,300,900,430);
+  const b=E[0]+.2; swipe(st,t,b,b+.55,300,900,430);
+  st.scroll=kf(t,[[a,SC(2)],[a+1.2,SC(3)],[b,SC(3)],[b+1.2,SC(4)]]);
+  hl(st,t,L[0]+.6,E[0]+.1,PR(st,3,[12,40,186,242]),"Sumário","top");
+  const row=PR(st,4,[13,86.5,184,12]);
+  hl(st,t,L[1]+.9,E[1]+.2,PR(st,4,[12,86,186,183]),"Qual máquina para o seu trabalho?","top");
+  hl(st,t,L[2]+.2,S.t1+5,row,"O serviço  →  a máquina","top");
+  st.cam=kf(t,[[L[2],NEUTRAL],[L[2]+1.0,camOn(PR({...st,scroll:SC(4)},4,[13,70,184,40]),1.75)]]);
+};
+SF.tocar=(st,t,S,L,E)=>{
+  st.scroll=SC(4);
+  const row=PR(st,4,[13,86.5,184,12]),lk=PR(st,4,[124.5,88.2,28,9.2]);
+  const tt=L[0]+3.0;
+  hl(st,t,S.t0-1,tt-.1,row,"O serviço  →  a máquina","top",.2);
+  hl(st,t,L[0]+1.6,tt-.05,lk,"Toque aqui","bottom",.15);
+  tap(st,t,tt,lk[0]+lk[2]/2,lk[1]+lk[3]/2);
+  flash(st,t,tt+.12);
+  if(t>=tt+.12)st.scroll=SC(5);
+  st.cam=kf(t,[[S.t0,camOn(PR({...st,scroll:SC(4)},4,[13,70,184,40]),1.75)],[tt+.3,camOn(PR({...st,scroll:SC(4)},4,[13,70,184,40]),1.75)],[tt+1.3,NEUTRAL]]);
+};
+SF.capitulo=(st,t,S,L,E)=>{
+  const a=L[1]-.1; swipe(st,t,a,a+.55,300,900,430);
+  st.scroll=kf(t,[[a,SC(5)],[a+1.2,SC(6)]]);
+  hl(st,t,L[0]+.3,E[0]+.4,PR(st,5,[10,138,190,40]),"Abertura do capítulo","top");
+  const tbl=PR({...st,scroll:SC(6)},6,[13,84,184,194]);
+  hl(st,t,L[1]+1.4,E[1]+.3,PR(st,6,[13,84,184,194]),"Comparativo","top");
+  const row=PR(st,6,[14,104.6,182,17.3]);
+  const tt=L[2]+1.5;
+  hl(st,t,L[2]+.1,tt-.05,row,"MS 162","top",.15);
+  tap(st,t,tt,row[0]+row[2]*.25,row[1]+row[3]/2);
+  flash(st,t,tt+.12);
+  if(t>=tt+.12)st.scroll=SC(8);
+  st.cam=kf(t,[[L[1]+.9,NEUTRAL],[L[1]+1.9,camOn(tbl,1.22)],[tt+.3,camOn(tbl,1.22)],[tt+1.2,NEUTRAL]]);
+};
+SF.produto=(st,t,S,L,E)=>{
+  st.scroll=SC(8);
+  const ft=PR(st,8,[13,51,184,121]),nm=PR(st,8,[12,25,186,26]),ky=PR(st,8,[12,173,186,22]);
+  hl(st,t,L[0]+1.0,L[0]+2.1,ft,"Foto grande","top");
+  hl(st,t,L[0]+2.4,L[0]+3.5,nm,"Nome do modelo","bottom");
+  hl(st,t,L[0]+3.8,E[1]+.3,ky,"Números principais","top");
+  st.cam=kf(t,[[L[0]+3.6,NEUTRAL],[L[0]+4.6,camOn(ky,1.6)],[S.t1-.6,camOn(ky,1.6)],[S.t1,NEUTRAL]]);
+};
+SF.preco=(st,t,S,L,E)=>{
+  st.scroll=SC(8);
+  const pr=PR(st,8,[12,214,86,42]);
+  hl(st,t,L[0]+.4,E[2]+.3,pr,"Consulte o preço","top");
+  st.cam=kf(t,[[S.t0,NEUTRAL],[L[0]+1.2,camOn(pr,1.65,-30)],[S.t1-.6,camOn(pr,1.65,-30)],[S.t1,NEUTRAL]]);
+};
+SF.whats=(st,t,S,L,E)=>{
+  const wa=PR({...st,scroll:SC(8)},8,[128.5,221.9,41.7,10.1]);
+  st.scroll=SC(8);
+  const tt=E[0]+.15;
+  hl(st,t,L[0]+.9,tt-.05,wa,"Pedir no WhatsApp","top",.15);
+  tap(st,t,tt,wa[0]+wa[2]/2,wa[1]+wa[3]/2);
+  st.cam=kf(t,[[S.t0,NEUTRAL],[L[0]+.6,camOn(wa,1.75,-40)],[tt+.3,camOn(wa,1.75,-40)],[tt+1.1,NEUTRAL],[L[2],NEUTRAL],[L[2]+.8,camOn([0,680,564,150],1.3)],[S.t1-.5,camOn([0,680,564,150],1.3)],[S.t1,NEUTRAL]]);
+  // chat slides in
+  const k=prog(t,tt+.35,tt+1.0);
+  if(k>0){st.scr=k<1?"both":"chat";st.chatX=(1-k)*564;st.chatOp=1;}
+  st.input="Olá! Vi no catálogo da Serrana Ferramentas: STIHL MS 162, cód. 08283. Quero comprar / saber mais.";
+  hl(st,t,L[1]+.3,E[1]+.4,elR("inbox",8),"Mensagem pronta","top");
+  const ts=L[2]+1.4;const sb=elR("sendb");
+  tap(st,t,ts,sb[0]+sb[2]/2,sb[1]+sb[3]/2);
+  if(t>=ts+.1){st.input="";}
+  st.sent=prog(t,ts+.1,ts+.55,easeOut);
+  st.msgY=0;
+};
+SF.qr=(st,t,S,L,E)=>{
+  st.scroll=SC(8);
+  // back to viewer (slide)
+  const k=prog(t,S.t0+.1,S.t0+.8);
+  st.scr=k<1?"both":"viewer";st.chatX=k*564;st.chatOp=1;st.sent=1;
+  const q1=PR(st,8,[99,200,28,28]),q2=PR(st,8,[176,203.6,21,21]);
+  const both=[q1[0]-6,q1[1]-6,q2[0]+q2[2]-q1[0]+12,Math.max(q1[3],q2[1]+q2[3]-q1[1])+12];
+  hl(st,t,L[0]+.2,E[1]+.2,both,"QR Codes","top");
+  hl(st,t,L[2]+.1,L[2]+2.6,q1,"Fotos e site","bottom");
+  hl(st,t,L[2]+3.1,S.t1-.2,q2,"Funcionando","bottom");
+  st.cam=kf(t,[[S.t0+.6,NEUTRAL],[L[0]+.8,camOn(both,1.9,10)],[S.t1-.6,camOn(both,1.9,10)],[S.t1,NEUTRAL]]);
+};
+SF.ficha=(st,t,S,L,E)=>{
+  const a=S.t0+.3,b=L[0]+3.0;
+  swipe(st,t,a,a+.55,300,900,430); swipe(st,t,b,b+.55,300,900,430);
+  st.scroll=kf(t,[[a,SC(8)],[a+1.2,SC(9)],[b,SC(9)],[b+1.2,SC(10)]]);
+  hl(st,t,L[0]+.2,b-.1,PR(st,9,[12,21,186,92]),"Destaques","top");
+  hl(st,t,b+1.3,S.t1-.3,PR(st,10,[12,21,186,72]),"Ficha técnica","top");
+};
+SF.modo=(st,t,S,L,E)=>{
+  const a=S.t0+.2,b=a+1.2;
+  swipe(st,t,a,a+.35,300,1000,300);
+  st.scroll=fling(t,a,b,SC(10),SC(44));
+  hl(st,t,L[0]+.3,L[0]+2.4,PR(st,44,[12,19,186,36]),"Modo de uso","top");
+  hl(st,t,L[0]+2.7,E[0]+.3,PR(st,44,[12,52,186,106]),"Passo a passo","top");
+  hl(st,t,L[1]+.1,E[1]+.3,PR(st,44,[12,155,186,76]),"Tabela de mistura","top");
+  const sg=PR(st,44,[12,231,186,52]);
+  hl(st,t,E[0]-1.6,E[0]+.3,sg,"Segurança","bottom");
+};
+SF.abas=(st,t,S,L,E)=>{
+  st.scroll=SC(44);
+  const tb=PR(st,44,[202,23,8,13.5]);
+  const r=[tb[0]-8,tb[1]-8,tb[2]+16,tb[3]+16];
+  hl(st,t,L[0]+.5,S.t1-.2,r,"Capítulo 01","left");
+  st.cam=kf(t,[[S.t0,NEUTRAL],[L[0]+.8,camOn([r[0]-140,r[1],r[2],r[3]],2.1,60)],[S.t1-.6,camOn([r[0]-140,r[1],r[2],r[3]],2.1,60)],[S.t1,NEUTRAL]]);
+};
+SF.indice=(st,t,S,L,E)=>{
+  const a=S.t0+.2,b=a+1.2;
+  swipe(st,t,a,a+.35,300,1000,300);
+  st.scroll=fling(t,a,b,SC(44),SC(237));
+  hl(st,t,L[0]+.3,E[0]+.3,PR(st,237,[12,22,186,262]),"Índice de A a Z","top");
+  const lk=PR(st,237,[13,46.6,90,7.6]);
+  const tt=L[1]+1.6;
+  hl(st,t,L[1]+.1,tt-.05,lk,"Toque no nome","top",.15);
+  tap(st,t,tt,lk[0]+lk[2]*.35,lk[1]+lk[3]/2);
+  flash(st,t,tt+.12);
+  if(t>=tt+.12)st.scroll=SC(232);
+  st.cam=kf(t,[[L[1]-.3,NEUTRAL],[L[1]+.6,camOn(lk,1.6,120)],[tt+.3,camOn(lk,1.6,120)],[tt+1.2,NEUTRAL]]);
+};
+SF.marcas=(st,t,S,L,E)=>{
+  // back to chat
+  st.scroll=SC(232);st.sent=1;
+  const k=prog(t,S.t0+.1,S.t0+.8);
+  const R2=elR("d2",6);R2[1]-=120;const d2={x:R2[0],y:R2[1],w:R2[2],h:R2[3]};
+  const tt=L[0]+2.3;
+  const k2=prog(t,tt+.35,tt+1.0);
+  if(k2>0){st.file="dewalt";st.vtitle="Catálogo DeWalt Serrana Ferramentas";st.scroll=0;st.scr=k2<1?"both":"viewer";st.viewerOp=k2;st.vscale=lerp(.9,1,k2);st.chatX=0;st.chatOp=1;}
+  else{st.scr=k<1?"both":"chat";st.chatX=(1-k)*564;st.chatOp=1;}
+  hl(st,t,L[0]+.6,tt+.05,[d2.x,d2.y,d2.w,d2.h],"Outra marca","top");
+  tap(st,t,tt,d2.x+235,d2.y+68);
+  st.cam=kf(t,[[S.t0+.6,NEUTRAL],[L[0]+.4,camOn([0,360,564,420],1.3)],[tt+.4,camOn([0,360,564,420],1.3)],[tt+1.3,NEUTRAL]]);
+};
+SF.fim=(st,t,S,L,E)=>{
+  st.hdr=1-prog(t,S.t0,S.t0+.6);
+  st.file="dewalt";st.vtitle="Catálogo DeWalt Serrana Ferramentas";st.scroll=0;
+  st.phoneY=kf(t,[[S.t0+.2,0],[S.t0+1.6,1600]]);
+  st.end=prog(t,S.t0+.9,S.t0+2.0,easeOut);
+  st.endDigits=clamp((t-L[1]-.15)/((E[1]-L[1])*.92),0,1);
+  st.endLj=prog(t,L[2]-.2,L[2]+.5,easeOut);
+  st.endHr=prog(t,L[2]+1.2,L[2]+1.9,easeOut);
+};
+
+// ---------- compute state ----------
+function sceneAt(t){let s=SCN[0];for(const x of SCN)if(t>=x.t0)s=x;return s;}
+function stateAt(t){
+  const st=base();const S=sceneAt(t);
+  const L=S.linhas.map(l=>l.t0),E=S.linhas.map(l=>l.t1);
+  // defaults carried per scene start
+  const prev={intro:"chat",abrir:"chat"};
+  if(S.id==="intro"||S.id==="abrir")st.scr="chat";
+  // default scroll by scene (end of previous)
+  const DS={capa:SC(1),passar:SC(1),zoom:SC(2),sumario:SC(2),tocar:SC(4),capitulo:SC(5),produto:SC(8),preco:SC(8),whats:SC(8),qr:SC(8),ficha:SC(8),modo:SC(10),abas:SC(44),indice:SC(44),marcas:SC(232)};
+  if(DS[S.id]!==undefined)st.scroll=DS[S.id];
+  if(S.id==="marcas"||S.id==="qr"||S.id==="fim"||S.id==="indice"||S.id==="modo"||S.id==="ficha"||S.id==="abas")st.sent=1;
+  st.step=S.passo;st.title=S.titulo;st.si=S.i;
+  SF[S.id](st,t,S,L,E);
+  return st;
+}
+
+// ---------- apply ----------
+const $=id=>document.getElementById(id);
+const phone=$("phone"),tilt=$("tilt"),chat=$("chat"),viewer=$("viewer"),hlL=$("hl"),tL=$("touch");
+const prog_=$("prog");for(let i=0;i<STEPS;i++)prog_.appendChild(document.createElement("i"));
+// bokeh
+const BK=[];(function(){let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<16;i++){const d=document.createElement("div");d.className="bk";const sz=40+r()*170;
+  const col=r()<.7?`rgba(255,${140+r()*60|0},${50+r()*50|0},${.06+r()*.10})`:`rgba(255,240,220,${.04+r()*.06})`;
+  d.style.cssText=`width:${sz}px;height:${sz}px;background:${col};filter:blur(${6+r()*20}px)`;
+  $("bok").appendChild(d);BK.push({d,x:r()*1080,y:r()*1920,sp:.2+r()*.6,ph:r()*6.28,amp:20+r()*40});}})();
+
+let lastHL=[],lastT=[];
+function setPool(arr,layer,cls,n){while(arr.length<n){const d=document.createElement("div");d.className=cls;layer.appendChild(d);arr.push(d);}for(let i=n;i<arr.length;i++)arr[i].style.display="none";}
+const RING=[],LBL=[],TCH=[],RIP=[];
+
+function render(t){
+  const st=stateAt(t);
+  // indicator: was scrolling recently?
+  let mv=0;const s0=st.scroll;for(const d of [.15,.4,.7,1.0,1.3]){const p=stateAt(Math.max(0,t-d));if(p.file===st.file&&Math.abs(p.scroll-s0)>2)mv=Math.max(mv,1-Math.max(0,d-1.0)/.3);}
+  const v=Math.abs(st.scroll-stateAt(Math.max(0,t-1/30)).scroll)*30;
+  // background
+  BK.forEach(b=>{b.d.style.transform=`translate(${b.x+Math.sin(t*b.sp*.3+b.ph)*b.amp}px,${b.y+Math.cos(t*b.sp*.22+b.ph)*b.amp}px)`;});
+  const gi=Math.floor(t*30);$("grain").style.transform=`translate(${(gi*37)%128}px,${(gi*61)%128}px)`;
+  // header
+  const hd=$("hdr");
+  const S=SCN[st.si];
+  let hop=st.hdr;
+  if(S.passo){hop*=prog(t,S.t0,S.t0+.5,easeOut);const nx=SCN[S.i+1];if(nx&&nx.passo)hop*=1-prog(t,S.t1-.35,S.t1,x=>x);}
+  hd.style.opacity=S.id==="intro"?prog(t,S.t1-1.2,S.t1,x=>x):1;
+  $("hstep").textContent=S.passo?`PASSO ${S.passo} DE ${STEPS}`:"";
+  $("htitle").textContent=S.titulo;
+  $("hstep").style.opacity=$("htitle").style.opacity=hop;
+  $("prog").style.opacity=S.id==="fim"?st.hdr:1;
+  [...prog_.children].forEach((e,i)=>{const n=+S.passo||0;e.className=i+1<n?"on":(i+1===n?"cur":"");});
+  // phone camera
+  const c=st.cam;const tx=540-c.s*c.fx,ty=950-c.s*c.fy+st.phoneY;
+  phone.style.transform=`translate(${tx}px,${ty}px) scale(${c.s})`;
+  phone.style.opacity=st.phoneOp;
+  const sw=st.sway*(1/(c.s*c.s));
+  const ry=Math.sin(t*.31)*3.2*sw,rx=Math.sin(t*.23+1)*2.2*sw+ (st.phoneY>0?st.phoneY/1500*10:0);
+  tilt.style.transform=`translateY(${Math.sin(t*.5)*5*sw}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  $("glare").style.background=`linear-gradient(${112+ry*3}deg,rgba(255,255,255,0) ${18+ry*2}%,rgba(255,255,255,.10) ${30+ry*2}%,rgba(255,255,255,0) ${46+ry*2}%)`;
+  // screens
+  const showChat=st.scr==="chat"||st.scr==="both", showV=st.scr==="viewer"||st.scr==="both";
+  chat.style.visibility=showChat?"visible":"hidden";viewer.style.visibility=showV?"visible":"hidden";
+  chat.style.zIndex=1;viewer.style.zIndex=2;
+  if(st.scr==="both"&&st.chatX!==undefined&&(S.id==="whats"||S.id==="qr"||(S.id==="marcas"&&st.viewerOp>=1))){chat.style.zIndex=3;}
+  if(S.id==="marcas"&&st.file==="dewalt"){chat.style.zIndex=1;}
+  chat.style.transform=`translateX(${st.chatX||0}px)`;
+  viewer.style.opacity=showV&&st.scr==="both"&&(S.id==="abrir"||S.id==="marcas")?st.viewerOp:1;
+  viewer.style.transform=`scale(${st.vscale})`;
+  // chat state
+  const ib=$("inbox");
+  if(st.input){ib.innerHTML=st.input;$("micic").style.display="none";$("sendic").style.display="block";}
+  else{ib.innerHTML='<span class="ph">Mensagem</span>';$("micic").style.display="block";$("sendic").style.display="none";}
+  const se=$("sent");se.style.opacity=st.sent;se.style.transform=`translateY(${(1-st.sent)*40}px)`;
+  $("msgin").style.transform=`translateY(${-st.sent*120}px)`;
+  $("sheet").style.transform=`translateY(${(1-st.sheet)*100}%)`;$("sheetdim").style.opacity=st.sheet*.4;
+  $("o1").style.background=st.sheetSel?"#f1f1f1":"transparent";$("o1").style.borderRadius="16px";
+  // viewer
+  $("vtitle").textContent=st.vtitle;
+  const z=st.zoom,f=st.zf;
+  vdoc.style.transform=`translate(${f[0]*(1-z)}px,${f[1]*(1-z)}px) scale(${z}) translate(0,${-st.scroll}px)`;
+  const blur=clamp((v-1500)/900,0,7);vdoc.style.filter=blur>.2?`blur(${blur}px)`:"none";
+  for(const k in IMG)IMG[k].style.display="none";POOLIMG.forEach(i=>i.style.display="none");
+  const n0=Math.floor(st.scroll/(PH+GAP))+1;
+  for(let n=Math.max(1,n0-1);n<=n0+2;n++){
+    if(n>TOTAL[st.file])continue;
+    const top=docTop(n);if(top>st.scroll+VH/ Math.min(1,z)+50||top+PH<st.scroll-50)continue;
+    let im=IMG[st.file+n];
+    if(!im){im=POOLIMG[n%POOLIMG.length];}
+    im.style.display="block";im.style.top=top+"px";
+  }
+  const cur=clamp(Math.floor((st.scroll+VH*.4)/(PH+GAP))+1,1,TOTAL[st.file]);
+  $("vind").textContent=`${cur} / ${TOTAL[st.file]}`;$("vind").style.opacity=mv*.95;
+  $("vflash").style.opacity=st.flash;
+  // highlights
+  setPool(RING,hlL,"ring",st.hl.length);setPool(LBL,hlL,"lbl",st.hl.length);
+  st.hl.forEach((h,i)=>{const r=h.r,e=RING[i],l=LBL[i];e.style.display="block";
+    e.style.left=r[0]+"px";e.style.top=r[1]+"px";e.style.width=r[2]+"px";e.style.height=r[3]+"px";
+    e.style.opacity=h.op;e.style.boxShadow=h.press?"none":"";e.style.borderColor=h.press?"rgba(255,194,26,.9)":"";
+    if(h.label){l.style.display="block";l.textContent=h.label;l.style.opacity=h.op;
+      const lw=l.offsetWidth,lh=l.offsetHeight;
+      let lx=r[0]+r[2]/2-lw/2,ly=h.lpos==="bottom"?r[1]+r[3]+12:r[1]-lh-12;
+      if(h.lpos==="left"){lx=r[0]-lw-14;ly=r[1]+r[3]/2-lh/2;}
+      lx=clamp(lx,14,564-lw-14);ly=clamp(ly,60,1204-lh-10);
+      l.style.left=lx+"px";l.style.top=ly+"px";l.style.transform=`translateY(${(1-h.op)*8}px)`;
+    }else l.style.display="none";});
+  // touches
+  const tt=st.touches.filter(x=>x.rip===undefined),rr=st.touches.filter(x=>x.rip!==undefined);
+  setPool(TCH,tL,"tch",tt.length);setPool(RIP,tL,"rip",rr.length);
+  tt.forEach((x,i)=>{const e=TCH[i];e.style.display="block";e.style.left=x.x+"px";e.style.top=x.y+"px";e.style.opacity=x.op;e.style.transform=`scale(${x.sc})`;});
+  rr.forEach((x,i)=>{const e=RIP[i];e.style.display="block";e.style.left=x.x+"px";e.style.top=x.y+"px";e.style.opacity=1-x.rip;e.style.transform=`scale(${1+x.rip*1.8})`;});
+  // intro / end
+  $("intro").style.opacity=st.intro;$("intro").style.transform=`translateY(${st.introY+(1-Math.min(1,st.intro*1.5))*30}px)`;
+  $("end").style.opacity=st.end;$("end").style.transform=`translateY(${(1-st.end)*40}px)`;
+  const num="(37) 99102-3117";const digs=[...num];let cnt=0;const totalD=digs.filter(ch=>/\d/.test(ch)).length;const lit=Math.round(st.endDigits*totalD);
+  $("endnum").innerHTML=digs.map(ch=>{if(/\d/.test(ch)){cnt++;return `<span style="color:${cnt<=lit&&st.endDigits<1?"#ffe27a":"#fff"}">${ch}</span>`;}return ch;}).join("");
+  document.querySelector("#end .lj").style.opacity=st.endLj;document.querySelector("#end .lj").style.transform=`translateY(${(1-st.endLj)*24}px)`;
+  document.querySelector("#end .hr").style.opacity=st.endHr;
+  // captions
+  let cap="",cop=0,num_=false;
+  for(const s of SCN)for(const l of s.linhas){const nx=l.t1+.45;if(t>=l.t0-.15&&t<nx+.25){cap=l.cap;cop=t<l.t0?prog(t,l.t0-.15,l.t0+.05,easeOut):(t>nx?1-prog(t,nx,nx+.25,x=>x):1);num_=/^\(\d\d\)/.test(l.cap);}}
+  const ce=$("cap");if(ce.textContent!==cap)ce.textContent=cap;ce.className=num_?"num":"";$("capw").style.opacity=cop;$("capw").style.transform=`translateY(${(1-cop)*12}px)`;
+  return st;
+}
+window.render=render;
+window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready).then(()=>true);
+</script>
+</body></html>

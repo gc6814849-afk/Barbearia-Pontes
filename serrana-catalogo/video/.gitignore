@@ -1,0 +1,14 @@
+vozes/
+voz/
+pg/
+partes/
+teste/
+rv/
+web/*.jpg
+web/*.png
+web/tl.js
+tl.json
+eventos.json
+mix.f32
+*.wav
+*.mp4
