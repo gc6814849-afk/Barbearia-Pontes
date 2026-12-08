@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """Gera os catálogos da Serrana Ferramentas em PDF (A4), independentes do site.
 
-Uso:  python3 -I src/pdf.py                     todos
+Uso:  python3 -I src/pdf.py                     todos (sem preços)
+      python3 -I src/pdf.py --com-preco         todos, com preço de cada produto
       python3 -I src/pdf.py --so stihl          só a pasta STIHL (completo + um PDF por máquina)
       python3 -I src/pdf.py --so DeWalt         uma marca ("outras" = Outras marcas)
       python3 -I src/pdf.py --teste lavadoras   só o PDF STIHL de um capítulo (para conferir o visual)
@@ -28,6 +29,7 @@ WA = "5537991023117"
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 HOJE = datetime.date.today()
 EDICAO = f"{MESES[HOJE.month - 1]} de {HOJE.year}"
+PRECO = False   # --com-preco: mostra os preços do site; sem ele, os catálogos saem sem nenhum valor em R$
 CTX_SSL = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt") if os.path.exists("/root/.ccr/ca-bundle.crt") else None
 
 # Fotos de uso (Media Center STIHL), sem corte e sem texto por cima, como pede a licença do Media Center.
@@ -226,6 +228,8 @@ def tiles(p):
 
 
 def preco_html(p):
+    if not PRECO:
+        return '<div class="ask">Consulte o preço</div><div class="px">No WhatsApp ou na loja · 10x sem juros no cartão ou 5% de desconto à vista</div>'
     t = p.get("preco_av") or ""
     if not t:
         return '<div class="ask">Preço sob consulta</div><div class="px">Fale com a gente no WhatsApp</div>'
@@ -248,6 +252,8 @@ def versoes_html(p):
         m = re.search(r"R\$\s*[\d.,]+", v["t"])
         pr = m.group(0) if m else "consulte"
         cod = f" · cód. {v['cod']}" if v.get("cod") else ""
+        if not PRECO:
+            pr, cod = (f"cód. {v['cod']}" if v.get("cod") else ""), ""
         li.append(f"<li><span>{e(rot)}{e(cod)}</span><span>{e(pr)}</span></li>")
     return '<ul class="vers">' + "".join(li) + "</ul>"
 
@@ -364,7 +370,9 @@ def cartao(p, ctx):
     main, _, _ = fotos_de(p)
     ks = chaves(p, 3)
     li = "".join(f"<li><span>{e(a)}:</span> {e(b)}</li>" for a, b in ks)
-    if p.get("preco_av"):
+    if not PRECO:
+        pv = '<div class="pv ask">Consulte o preço</div>'
+    elif p.get("preco_av"):
         m = re.search(r"R\$\s*[\d.,]+", p["preco_av"])
         desde = "a partir de " if p["preco_av"].lower().startswith("a partir") else ""
         px = re.sub(r"\s*sem juros", "", p.get("preco_px", ""))
@@ -428,13 +436,14 @@ def comparativo(cp, ps):
         m = re.search(r"R\$\s*[\d.,]+", p.get("preco_av") or "")
         pv = (("a partir de " if (p.get("preco_av") or "").lower().startswith("a partir") else "") + m.group(0)) if m else "Consulte"
         a = "p-" + p["ancora"]
+        pv = f'<td class="pv">{e(pv)}</td>' if PRECO else ""
         linhas.append(f'<tr><th><a class="m" href="#{e(a)}"><span class="ph"><img src="{foto(main, "s")}" alt=""></span><span>{e(p["nome"])}</span></a></th>'
-                      f'{tds}<td class="pv">{e(pv)}</td><td class="pr"><a href="#{e(a)}" data-ref="{e(a)}"></a></td></tr>')
+                      f'{tds}{pv}<td class="pr"><a href="#{e(a)}" data-ref="{e(a)}"></a></td></tr>')
     nota = "O verde mostra o melhor número de cada coluna. Ficha completa na página de cada modelo."
     if any(any(re.search(r"127\s*/\s*220", v) for _, v in p["ficha"]) for p in ps):
         nota = "Valores máximos de referência: nas máquinas bivolt, a versão 220 V costuma ter mais pressão e potência. " + nota
     return ['<h3 class="sh kw">Compare os modelos</h3>',
-            f'<table class="cmp" data-items="tbody tr" data-min="3"><thead><tr><th>Modelo</th>{th}<th>À vista</th><th style="text-align:right">Pág.</th></tr></thead>'
+            f'<table class="cmp" data-items="tbody tr" data-min="3"><thead><tr><th>Modelo</th>{th}{"<th>À vista</th>" if PRECO else ""}<th style="text-align:right">Pág.</th></tr></thead>'
             f'<tbody data-box>{"".join(linhas)}</tbody></table>', f'<p class="nota">{e(nota)}</p>']
 
 
@@ -516,6 +525,8 @@ def lista_modelos(ps, titulo="Neste capítulo"):
 
 
 def faixa(ps):
+    if not PRECO:
+        return ""
     v = sorted(p["av_n"] for p in ps if p["av_n"])
     if not v:
         return ""
@@ -598,7 +609,8 @@ def pagina_loja(ctx):
         v5 = ("Mais de 50 marcas", "STIHL, DeWalt, Makita, Vonder, Tramontina e muito mais.")
     vant = [("10x sem juros", "Parcele no cartão em até 10 vezes sem juros."),
             ("5% de desconto à vista", "Pagando no PIX ou em dinheiro."),
-            ("Entrega grátis em Nova Serrana", "Nas compras a partir de R$ 39,90. Consulte as cidades vizinhas."),
+            ("Entrega grátis em Nova Serrana", "Nas compras a partir de R$ 39,90. Consulte as cidades vizinhas." if PRECO
+             else "Consulte as condições e as cidades vizinhas."),
             ("Assistência técnica", "Revisão, conserto e peças originais com quem entende."),
             v5,
             ("Atendimento no WhatsApp", "Tire dúvidas, peça orçamento e combine a entrega.")]
@@ -636,7 +648,7 @@ def contracapa(ctx):
             '<div><b>Moema · MG</b>R. Tupis, 747<br>CEP 35604-000</div>'
             '<div><b>Horário</b>Segunda a sexta, 7h30 às 17h30<br>Sábado, 8h às 12h</div>'
             '<div><b>Instagram</b>@serrana_ferramentas_ns<br>serranaferramentasns.netlify.app</div></div>'
-            f'<p class="disc">Preços consultados em {EDICAO}, sujeitos a alteração sem aviso. Preço, estoque e condições são confirmados no atendimento. '
+            f'<p class="disc">{f"Preços consultados em {EDICAO}, sujeitos a alteração sem aviso. " if PRECO else ""}Preço, estoque e condições são confirmados no atendimento. '
             f'10x sem juros no cartão ou 5% de desconto à vista no PIX ou dinheiro. Fotos ilustrativas.{cred}</p></div></div>')
 
 
@@ -751,7 +763,7 @@ def doc_stihl_completo(M):
     partes = [capa_foto(ctx, CAPA_STIHL, "Serrana Ferramentas · Revendedor autorizado STIHL", "Catálogo STIHL",
                         f"Linha completa · edição de {EDICAO}",
                         "Motosserras, roçadeiras, lavadoras, sopradores, ferramentas a bateria e muito mais: "
-                        "ficha técnica, comparativos, modo de uso e preços de cada modelo.",
+                        "ficha técnica, comparativos e modo de uso de cada modelo" + (", com preços." if PRECO else "."),
                         [f"{len(M['produtos'])} produtos", f"{tot} capítulos", "Ficha técnica e modo de uso", "10x sem juros"],
                         [next(p for p in cp["produtos"] if tipo(p, cp) == "P") for cp in M["caps"][:5]]),
               pagina_loja(ctx), sumario_stihl(M, ctx), pagina_trabalho(M, ctx)]
@@ -807,7 +819,7 @@ def doc_marca(M):
     caps = M["caps"]
     tot = len(caps)
     q = len(M["produtos"])
-    texto = (f"{q} produtos {nome} com ficha técnica, modo de uso, comparativos e preços. "
+    texto = (f"{q} produtos {nome} com ficha técnica, modo de uso{', comparativos e preços' if PRECO else ' e comparativos'}. "
              f"Toque em “Pedir no WhatsApp” ou aponte a câmera para o QR Code de cada produto.")
     chips = [f"{q} produtos", f"{tot} {'capítulo' if tot == 1 else 'capítulos'}", "10x sem juros", "5% à vista"]
     partes = [capa_grade(ctx, M["produtos"], "Serrana Ferramentas", f"Catálogo {nome}", f"Edição de {EDICAO}", texto, chips),
@@ -853,7 +865,7 @@ def doc_outras(M):
                          intro=", ".join(sorted({p["cap"]["titulo"] for p in ps}))))
     q = len(M["produtos"])
     texto = (f"{q} produtos de {tot - (1 if 'Diversas marcas' in marcas else 0)} marcas, separados por marca, "
-             "com ficha técnica, modo de uso e preços.")
+             + ("com ficha técnica, modo de uso e preços." if PRECO else "com ficha técnica e modo de uso."))
     partes = [capa_grade(ctx, M["produtos"], "Serrana Ferramentas", "Outras marcas", f"Edição de {EDICAO}", texto,
                          [f"{q} produtos", f"{tot} marcas", "10x sem juros", "5% à vista"]),
               pagina_loja(ctx), sumario_flow(caps, "Marcas")]
@@ -906,7 +918,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--so", default="")
     ap.add_argument("--teste", default="")
+    ap.add_argument("--com-preco", action="store_true")
     a = ap.parse_args()
+    global PRECO
+    PRECO = a.com_preco
     marcas = montar_catalogo(carregar())
     trabalhos = []   # (ctx, html, pdf, pasta, titulo)
     os.makedirs(os.path.join(CACHE, "html"), exist_ok=True)

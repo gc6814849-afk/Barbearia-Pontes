@@ -1,7 +1,8 @@
 # Catálogos Serrana Ferramentas
 
 Catálogos em PDF (A4) de todos os produtos do site, independentes do site (nada é publicado nele).
-Telefone e WhatsApp em todos: (37) 99102-3117.
+Telefone e WhatsApp em todos: (37) 99102-3117. Saem sem preço: no lugar do valor vai
+"Consulte o preço" (para sair com os preços do site, use `--com-preco`).
 
 ## O que é gerado
 
@@ -17,13 +18,14 @@ Telefone e WhatsApp em todos: (37) 99102-3117.
 Lynus, Vonder, Trapp, Eletroplas e as demais. As marcas com poucos produtos ficam juntas em
 `Outras-marcas.pdf`, cada uma no seu capítulo.
 
-Cada produto traz fotos, preço, ficha técnica (127 V e 220 V lado a lado quando há as duas),
+Cada produto traz fotos, ficha técnica (127 V e 220 V lado a lado quando há as duas),
 o que vem na caixa, modo de uso, cuidados, segurança, QR code para a página do produto (e para o
 vídeo, quando há), e link de WhatsApp. Cada capítulo tem comparativo dos modelos, "como escolher" e guia rápido.
 
 ## Como gerar
 
     python3 -I src/pdf.py                     # todos
+    python3 -I src/pdf.py --com-preco         # todos, com o preço de cada produto
     python3 -I src/pdf.py --so stihl          # só a pasta STIHL
     python3 -I src/pdf.py --so DeWalt         # uma marca ("outras" = Outras marcas)
     python3 -I src/pdf.py --teste lavadoras   # um capítulo STIHL, para conferir o visual
