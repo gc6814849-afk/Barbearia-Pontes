@@ -1,31 +1,46 @@
-# Catálogo digital Serrana Ferramentas
+# Catálogos Serrana Ferramentas
 
-Catálogo de todos os produtos do site (927 produtos, 28 marcas), na ordem STIHL, DeWalt,
-Makita, Garthen, Motomil, Chiaperini, Branco, Lynus, Vonder, Trapp, Eletroplas e demais marcas.
+Catálogos em PDF (A4) de todos os produtos do site, independentes do site (nada é publicado nele).
+Telefone e WhatsApp em todos: (37) 99102-3117.
 
-O que fica pronto em `dist/catalogo/`:
+## O que é gerado
 
-- `/catalogo/`: busca geral, catálogos por marca e capítulos em destaque.
-- `/catalogo/<marca>/`: capa da marca, sumário, vídeos e capítulos.
-- `/catalogo/<marca>/<capitulo>/`: comparativo ordenável, "qual modelo é o ideal" (seletor),
-  página de cada produto com galeria, ficha técnica (127 V e 220 V lado a lado), o que vem na caixa,
-  modo de uso, segurança, cuidados, acessórios, vídeo, WhatsApp e orçamento.
-- `/catalogo/<marca>/completo/`: a marca inteira numa página, para baixar em PDF.
-- `/catalogo/selecao/`: catálogo personalizado (produtos salvos, nome do cliente na capa, link e PDF).
-- `/catalogo/sitemap.xml`: as 155 páginas do catálogo, para o Google.
+`pdf/STIHL/` (uma pasta só para a STIHL):
 
-## Como publicar
+- `00-Catalogo-STIHL-Serrana-Ferramentas-Completo.pdf`: capa, sumário, "qual máquina para qual
+  trabalho", um capítulo por tipo de máquina e índice. Fotos oficiais do Media Center STIHL e do
+  site stihl.com.br, sem cortes nem textos por cima (uso permitido a revendedores, conforme os termos
+  do Media Center; crédito na contracapa).
+- `01-STIHL-Motosserras.pdf` … `19-STIHL-Protecao-individual-EPI.pdf`: cada tipo de máquina separado.
 
-O site é gerado pelo Hugo e publicado pelo Netlify CLI. Copie a pasta `dist/catalogo`
-para dentro de `static/` do projeto (fica `static/catalogo/...`) e publique como sempre.
-Nada do site atual é alterado: o catálogo só acrescenta a pasta `/catalogo/`.
+`pdf/Marcas/`: um PDF por marca, na ordem DeWalt, Makita, Garthen, Motomil, Chiaperini, Branco,
+Lynus, Vonder, Trapp, Eletroplas e as demais. As marcas com poucos produtos ficam juntas em
+`Outras-marcas.pdf`, cada uma no seu capítulo.
 
-Para o catálogo aparecer no menu do site, inclua um link para `/catalogo/` no menu principal
-e no rodapé (as páginas do catálogo já trazem esse link).
+Cada produto traz fotos, preço, ficha técnica (127 V e 220 V lado a lado quando há as duas),
+o que vem na caixa, modo de uso, cuidados, segurança, QR code para a página do produto (e para o
+vídeo, quando há), e link de WhatsApp. Cada capítulo tem comparativo dos modelos, "como escolher" e guia rápido.
 
-## Como atualizar
+## Como gerar
 
-    python3 src/coletar.py   # lê de novo os produtos do site no ar
-    python3 src/build.py     # gera dist/catalogo
+    python3 -I src/pdf.py                     # todos
+    python3 -I src/pdf.py --so stihl          # só a pasta STIHL
+    python3 -I src/pdf.py --so DeWalt         # uma marca ("outras" = Outras marcas)
+    python3 -I src/pdf.py --teste lavadoras   # um capítulo STIHL, para conferir o visual
 
+Precisa de Python 3 com Pillow, Node com Playwright (Chromium) e destas pastas (fora do git):
+
+- `cache/stihl/<id>.jpg`: fotos oficiais STIHL (os mesmos ids das fotos do site);
+- `cache/logos/*.png`: logos das marcas e da Serrana.
+
+As fotos das outras marcas são baixadas do site e guardadas em `cache/web/`.
+
+Arquivos: `src/pdf.py` monta as páginas, `src/pdf.css` é o visual, `src/pdf.js` faz a paginação
+no navegador, `src/render.js` imprime os PDFs e `src/qr.js` desenha os QR codes.
 Guias de uso por tipo de máquina: `src/guias.py`. Marcas, cores e capítulos: `src/familias.py`.
+
+## Dados dos produtos
+
+    python3 src/coletar.py   # lê de novo os produtos do site no ar (dados/produtos.json)
+
+`src/build.py` gera também uma versão em páginas web (`dist/catalogo/`), que não é publicada.
