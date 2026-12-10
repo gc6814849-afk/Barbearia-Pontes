@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dev-dist/
+*.local
+.env
+.env.*
+!.env.example
+tests/e2e/.shots/
+coverage/
+.DS_Store
+*.tsbuildinfo
